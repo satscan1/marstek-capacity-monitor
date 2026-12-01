@@ -20,6 +20,7 @@ from homeassistant.const import Platform
 from homeassistant.core import CoreState, Event, HomeAssistant, ServiceCall
 from homeassistant.exceptions import ServiceValidationError
 import homeassistant.helpers.config_validation as cv
+from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.loader import async_get_integration
 
@@ -30,7 +31,7 @@ from .export import VARIANTS
 from .dashboard import async_update_sidebar
 from .monitor import BatteryMonitor
 
-PLATFORMS = [Platform.SENSOR]
+PLATFORMS = [Platform.SENSOR, Platform.SWITCH]
 
 SERVICE_RESET = "reset_measurements"
 SERVICE_DISMISS = "dismiss_advice"
@@ -74,6 +75,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     card = Path(__file__).parent / "frontend" / "marstek-capacity-card.js"
     tag = await hass.async_add_executor_job(_fingerprint, card)
     add_extra_js_url(hass, f"{CARD_URL}/marstek-capacity-card.js?v={integration.version}-{tag}")
+    # The code of the card served since this start: a page that still runs another one offers a refresh
+    hass.data[f"{DOMAIN}_card_code"] = tag
 
     async def _dismiss(call: ServiceCall) -> None:
         """Dismiss a "let op" or advice once (the button on the card)."""
@@ -138,6 +141,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     await _register_settings(hass)
     hass.http.register_view(ReportView())
     hass.http.register_view(BackupView())
+    # EMS connection (2.0.0): the one setting for the installation; off by default
+    from .ems import async_setup_hub
+
+    await async_setup_hub(hass)
     return True
 
 
@@ -284,7 +291,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: MonitorConfigEntry) -> b
                 raise ServiceValidationError("Unknown battery")
             await target.runtime_data.async_reset()
 
-        hass.services.async_register(
+        # Administrator only: clearing the measurements of a battery
+        async_register_admin_service(
+            hass,
             DOMAIN,
             SERVICE_RESET,
             _reset,
@@ -316,6 +325,10 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
             if entity_id.startswith("sensor.marstek_demo_input_"):
                 hass.states.async_remove(entity_id)
     async_update_sidebar(hass)
+    # The switch "Connect to EMS" sits on the first battery: when that one goes, it moves to the next
+    from .ems import async_after_remove
+
+    async_after_remove(hass, entry)
 
 
 # Measurements are deliberately NOT deleted when a battery is removed: they

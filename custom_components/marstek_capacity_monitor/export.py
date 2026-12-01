@@ -26,6 +26,7 @@ from __future__ import annotations
 from datetime import datetime
 from html import escape
 import json
+import math
 import re
 from typing import Any, Callable
 
@@ -224,6 +225,45 @@ def parse(text: str) -> dict[str, Any]:
         return migrate(json.loads(raw))
     except json.JSONDecodeError as err:
         raise ExportError("damaged monitor data") from err
+
+
+# Shape of each stored part in a restored file: key -> accepted types
+_DICT_PARTS = ("tracker", "cells", "health")  # None = start fresh
+_STATE_PARTS = ("dismissed", "notified")
+_RECORD_PARTS = ("records", "cell_records", "soc_events")
+_DAY_PARTS = ("full_days", "alive_days")
+_TIME_PARTS = ("history_until", "soc_since")  # None = not set
+
+
+def _is_time(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def check_data(data: Any) -> None:
+    """Raise ExportError unless every part in a restored file has the shape
+    the monitor works with. A part that is missing is fine (older versions,
+    shared exports); unknown parts are left alone."""
+    if not isinstance(data, dict):
+        raise ExportError("damaged monitor data")
+    for key, value in data.items():
+        if key in _DICT_PARTS:
+            ok = value is None or isinstance(value, dict)
+        elif key in _STATE_PARTS:
+            ok = isinstance(value, dict)
+        elif key in _RECORD_PARTS:
+            ok = isinstance(value, list) and all(
+                isinstance(r, dict) and _is_time(r.get("ts")) for r in value
+            )
+        elif key in _DAY_PARTS:
+            ok = isinstance(value, list) and all(isinstance(d, str) for d in value)
+        elif key in _TIME_PARTS:
+            ok = value is None or _is_time(value)
+        elif key == "share_id":
+            ok = value is None or isinstance(value, str)
+        else:
+            ok = True
+        if not ok:
+            raise ExportError(f"damaged monitor data: {key}")
 
 
 def _union(old: list, new: list, key: Callable[[dict], Any]) -> list:

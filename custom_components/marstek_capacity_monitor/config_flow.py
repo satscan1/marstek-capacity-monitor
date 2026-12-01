@@ -26,6 +26,7 @@ from .const import (
     CONF_TEMP_MIN_ENTITY,
     CONF_CELL_SENSITIVITY,
     CONF_CYCLE_COUNTER,
+    CONF_EMS,
     HIDDEN_OPTIONS,
     CONF_NOTIFY,
     CONF_SIDEBAR,
@@ -573,7 +574,30 @@ class MarstekCapacityOptionsFlow(OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         return self.async_show_menu(
-            step_id="init", menu_options=["settings", "sensors", "restore"]
+            step_id="init", menu_options=["settings", "sensors", "ems", "restore"]
+        )
+
+    # -- the EMS connection (2.0.0): one setting for all batteries ------------
+
+    async def async_step_ems(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Shall I connect to the EMS? Off by default; the answer is for the whole installation."""
+        from .ems import describe as ems_describe
+        from .ems import get_hub
+
+        hub = get_hub(self.hass)
+        if hub is None:
+            return self.async_abort(reason="not_ready")
+        if user_input is not None:
+            await hub.async_set(aan=bool(user_input.get(CONF_EMS)), gevraagd=True)
+            return self.async_create_entry(data=dict(self.config_entry.options))
+        return self.async_show_form(
+            step_id="ems",
+            data_schema=vol.Schema(
+                {vol.Required(CONF_EMS, default=hub.aan): selector.BooleanSelector()}
+            ),
+            description_placeholders={"found": ems_describe(self.hass.config.language, hub.scan())},
         )
 
     # -- change the SOC / power sensor later (0.5.5-rc2) --------------------

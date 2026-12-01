@@ -158,10 +158,11 @@ def classify(spec: BatterySpec, pct: float | None, expected: float) -> str:
 # ---------------------------------------------------------------------------
 # Above 100 %: shown as "provisional" until the last 5 measurements all stay
 # above 100 % within 3 points of each other; then it is a real "more than the
-# rating plate" and the normal colours apply.
+# rating plate" and the normal colours apply. It stays that way until 3
+# measurements in a row fall out of the pattern (one odd one does not reset).
 # Sudden drop: more than 5 points below the 3 measurements before it, in one
 # go. Real wear is slow; a jump like that is nearly always the battery's SOC
-# meter shifting for a while (MT1, April 2026). Shown as "not confirmed yet"
+# meter shifting for a while (seen in April 2026). Shown as "not confirmed yet"
 # (grey) until it holds for 5 measurements in a row; if it recovers, it goes.
 # Change since start: the latest value against the middle of the first 3
 # measurements of this monitor (not against "new").
@@ -170,6 +171,32 @@ CONFIRM_N = 5
 STABLE_PTS = 3.0
 DROP_PTS = 5.0
 BASELINE_N = 3
+# Once "above new" is confirmed it stays confirmed until this many
+# measurements in a row fall out of the pattern (one odd one does not reset).
+HIGH_BREAK_N = 3
+
+
+def high_confirmed_state(pcts: list[float]) -> bool:
+    """Replay the history: is "above new" confirmed right now?
+
+    Confirmed when 5 measurements in a row are above 100 % within STABLE_PTS
+    of each other. Once confirmed it holds until HIGH_BREAK_N measurements in
+    a row fall out of the pattern: at or below 100 %, or more than STABLE_PTS
+    from the middle of the 5 measurements before them.
+    """
+    confirmed, misses = False, 0
+    for i, p in enumerate(pcts):
+        if not confirmed:
+            win = pcts[max(0, i - CONFIRM_N + 1): i + 1]
+            if len(win) == CONFIRM_N and all(x > 100 for x in win) and max(win) - min(win) <= STABLE_PTS:
+                confirmed, misses = True, 0
+            continue
+        ref = median(pcts[max(0, i - CONFIRM_N): i])
+        out = p <= 100 or abs(p - ref) > STABLE_PTS
+        misses = misses + 1 if out else 0
+        if misses >= HIGH_BREAK_N:
+            confirmed, misses = False, 0
+    return confirmed
 
 
 def confidence(pcts: list[float], measured_pct: float | None) -> dict[str, Any]:
@@ -200,7 +227,11 @@ def confidence(pcts: list[float], measured_pct: float | None) -> dict[str, Any]:
         r = median(before[-BASELINE_N:])
         if all(p < r - DROP_PTS for p in pcts[-k:]):
             run, ref = k, r
-    if 0 < run < CONFIRM_N and measured_pct is not None and measured_pct < ref - DROP_PTS:
+    # Confirmed "above new" holds until HIGH_BREAK_N misses in a row. While it
+    # holds and the value shown is still above 100 %, it is not called a drop.
+    stable = high_confirmed_state(pcts)
+    held = stable and measured_pct is not None and measured_pct > 100
+    if not held and 0 < run < CONFIRM_N and measured_pct is not None and measured_pct < ref - DROP_PTS:
         out.update(display_state="drop_unconfirmed", confirm_count=run, drop_ref_pct=round(ref, 1))
         return out
     if measured_pct is not None and measured_pct > 100:
@@ -214,14 +245,9 @@ def confidence(pcts: list[float], measured_pct: float | None) -> dict[str, Any]:
                 close = k
             else:
                 break
-        stable = (
-            len(last) == CONFIRM_N
-            and all(p > 100 for p in last)
-            and max(last) - min(last) <= STABLE_PTS
-        )
         out.update(
             display_state="high_confirmed" if stable else "high_provisional",
-            confirm_count=close,
+            confirm_count=CONFIRM_N if stable else close,
             spread_pts=round(max(last) - min(last), 1) if len(last) == CONFIRM_N else None,
         )
     return out
@@ -720,6 +746,18 @@ def evaluate(
 
     window_start = now.timestamp() - MEASURE_WINDOW_DAYS * 86400
     every_full = sorted((r for r in records if is_full_discharge(r)), key=lambda r: r["ts"])
+    # A full-looking discharge (>= 95 % -> <= 15 %) that was rejected AFTER the
+    # last good one: the card says so, with the reason, instead of staying silent.
+    last_ok_ts = every_full[-1]["ts"] if every_full else 0
+    rejected = [
+        r for r in records
+        if r.get("direction") == "discharge"
+        and not r.get("valid", True)
+        and r.get("soc_start", 0) >= FULL_HIGH_PCT
+        and r.get("soc_end", 100) <= FULL_LOW_PCT
+        and r["ts"] > last_ok_ts
+    ]
+    last_rejected = max(rejected, key=lambda r: r["ts"]) if rejected else None
 
     def impossible(r: dict[str, Any]) -> bool:
         c = capacity_from_record(spec, r)
@@ -848,6 +886,8 @@ def evaluate(
         "last_measurement": datetime.fromtimestamp(recent[-1]["ts"]) if recent else None,
         "last_full_discharge": _utc(every_full[-1]["ts"]) if every_full else None,
         "last_full_charge": _utc(charges[-1]["ts"]) if charges else None,
+        "last_rejected_discharge": _utc(last_rejected["ts"]) if last_rejected else None,
+        "last_rejected_reason": (last_rejected.get("reason") or "other") if last_rejected else None,
         "age_years": round(age_years(spec, today), 2) if spec.purchase_date else None,
         "cycles": round(cycles, 1),
         "expected_pct": round(exp, 1),

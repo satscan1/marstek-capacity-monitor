@@ -209,6 +209,10 @@ DASHBOARD_ICON = "mdi:home-battery"
 DASHBOARD_TITLE = {"nl": "Batterijcapaciteit", "de": "Batteriekapazität", "en": "Battery capacity"}
 
 
+# EMS connection (2.0.0): the setting is for the whole installation (see ems.py), the options step only shows and changes it
+CONF_EMS = "ems_aan"
+
+
 # Back-up and report (0.5.5): served behind the login, opened by the card with
 # a short-lived signed link.
 REPORT_URL = f"/api/{DOMAIN}/report"

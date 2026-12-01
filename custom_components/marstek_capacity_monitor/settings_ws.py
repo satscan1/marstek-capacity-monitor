@@ -16,6 +16,8 @@ import voluptuous as vol
 
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.entity import entity_sources
 
 from .const import (
     CONF_BATTERY_ID,
@@ -45,6 +47,7 @@ from .const import (
     DEFAULTS,
     DOMAIN,
     HIDDEN_OPTIONS,
+    MAX_BATTERIES,
     MODELS,
     RESTORE_MODES,
     SENSITIVITIES,
@@ -335,7 +338,47 @@ async def ws_restore(hass: HomeAssistant, connection, msg: dict[str, Any]) -> No
     except (OSError, UnicodeDecodeError, ValueError):
         connection.send_result(msg["id"], {"error": "restore_unreadable"})
         return
+    except (AttributeError, TypeError, KeyError):
+        connection.send_result(msg["id"], {"error": "restore_invalid"})
+        return
     connection.send_result(msg["id"], {"error": None, "records": done["records"], "full": done["full"]})
+
+
+def _new_batteries(hass: HomeAssistant, entries: list) -> list:
+    """What the dot of "Add battery" counts: the scan of the add form without copies. A template charge sensor repeats
+    other sensors, and a pair that shares the power sensor or the device of a measured battery is that battery again.
+    The add form itself still shows all of them."""
+    registry = er.async_get(hass)
+
+    def device(entity_id: str) -> str | None:
+        entry = registry.async_get(entity_id)
+        return entry.device_id if entry else None
+
+    # entity_sources also knows the template sensors without a unique id (those are not in the registry)
+    templates = {e for e, info in entity_sources(hass).items() if info.get("domain") == "template"}
+    soc = {e.data.get(CONF_SOC_ENTITY) for e in entries}
+    measured = (soc | {e.data.get(CONF_POWER_ENTITY) for e in entries}) - {None, ""}
+    devices = {device(entity_id) for entity_id in measured} - {None}
+    return [
+        c
+        for c in find_candidates(hass, exclude_soc=soc | templates)
+        if c.power_entity not in measured and device(c.soc_entity) not in devices
+    ]
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/discover"})
+@websocket_api.require_admin
+@callback
+def ws_discover(hass: HomeAssistant, connection, msg: dict[str, Any]) -> None:
+    """The batteries that are found and not measured yet, for the button "Add battery"."""
+    entries = hass.config_entries.async_entries(DOMAIN)
+    found = []
+    if len(entries) < MAX_BATTERIES:  # else the form refuses another one
+        found = _new_batteries(hass, entries)
+    connection.send_result(
+        msg["id"],
+        {"batteries": [{"name": c.name, "soc_entity": c.soc_entity, "power_entity": c.power_entity} for c in found]},
+    )
 
 
 async def async_register(hass: HomeAssistant) -> None:
@@ -345,3 +388,4 @@ async def async_register(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_save)
     websocket_api.async_register_command(hass, ws_sensors)
     websocket_api.async_register_command(hass, ws_restore)
+    websocket_api.async_register_command(hass, ws_discover)

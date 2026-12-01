@@ -98,7 +98,7 @@ def looks_like_ac(hass: HomeAssistant, entity_id: str) -> bool:
 
 def _prefix(entity_id: str, pattern: re.Pattern[str]) -> str:
     """Object id up to the matched keyword, e.g.
-    venus_veranda_marstek_battery_power -> venus_veranda_marstek_."""
+    venus_garage_marstek_battery_power -> venus_garage_marstek_."""
     obj = entity_id.split(".", 1)[1]
     m = pattern.search(obj)
     head = obj[: m.start()] if m else obj

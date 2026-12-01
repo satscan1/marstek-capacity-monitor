@@ -28,6 +28,7 @@ from homeassistant.util import dt as dt_util
 
 from . import MonitorConfigEntry
 from .const import CONF_B2500_CURRENT, CONF_B2500_VOLTAGE, CONF_BATTERY_ID, DOMAIN, b2500_power_entity, KIND_CELLS, KIND_SOC, MONITOR_STATUSES
+from .ems import async_setup_ems
 from .health import LEVELS
 from .monitor import BatteryMonitor
 
@@ -154,18 +155,22 @@ SENSORS: tuple[CapacitySensorDescription, ...] = (
         },
     ),
     CapacitySensorDescription(
-        key="last_full_discharge",
-        translation_key="last_full_discharge",
-        device_class=SensorDeviceClass.TIMESTAMP,
-        icon="mdi:battery-arrow-down",
-        value_fn=lambda m: _r(m, "last_full_discharge"),
-    ),
-    CapacitySensorDescription(
         key="last_full_charge",
         translation_key="last_full_charge",
         device_class=SensorDeviceClass.TIMESTAMP,
         icon="mdi:battery-arrow-up",
         value_fn=lambda m: _r(m, "last_full_charge"),
+    ),
+    CapacitySensorDescription(
+        key="last_full_discharge",
+        translation_key="last_full_discharge",
+        device_class=SensorDeviceClass.TIMESTAMP,
+        icon="mdi:battery-arrow-down",
+        value_fn=lambda m: _r(m, "last_full_discharge"),
+        attrs_fn=lambda m: {
+            "last_rejected_discharge": m.result.get("last_rejected_discharge"),
+            "last_rejected_reason": m.result.get("last_rejected_reason"),
+        },
     ),
     CapacitySensorDescription(
         key="nominal_capacity",
@@ -228,7 +233,7 @@ STATUS_SENSOR = CapacitySensorDescription(
     status_only=True,
     value_fn=lambda m: m.status.get("state"),
     attrs_fn=lambda m: {k: v for k, v in m.status.items() if k != "state"}
-    | {"version": m.hass.data.get(f"{DOMAIN}_version")},
+    | {"version": m.hass.data.get(f"{DOMAIN}_version"), "card_code": m.hass.data.get(f"{DOMAIN}_card_code")},
 )
 
 CELL_SENSOR = CapacitySensorDescription(
@@ -326,6 +331,8 @@ async def async_setup_entry(
     async_add_entities(CapacitySensor(monitor, d) for d in descriptions)
     if monitor.entry.data.get(CONF_B2500_VOLTAGE) and monitor.entry.data.get(CONF_B2500_CURRENT):
         async_add_entities([B2500PowerSensor(monitor)])
+    # EMS connection (2.0.0): the shared values, only when the setting is on
+    async_setup_ems(hass, entry, monitor, async_add_entities)
 
 
 class CapacitySensor(SensorEntity):

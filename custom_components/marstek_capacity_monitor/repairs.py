@@ -10,7 +10,10 @@ from homeassistant.components.repairs import RepairsFlow
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResult
 
-from .const import CONF_CYCLE_COUNTER, CONF_EXTRAS_DECLINED, CONF_INITIAL_CYCLES
+from .const import CONF_CYCLE_COUNTER, CONF_EMS, CONF_EXTRAS_DECLINED, CONF_INITIAL_CYCLES
+from .ems import ISSUE_ID as EMS_ISSUE_ID
+from .ems import describe as ems_describe
+from .ems import get_hub
 from .extras import describe, find_extras
 
 ADD_CELLS = "add_cells"
@@ -78,9 +81,36 @@ class ExtrasFlow(RepairsFlow):
         )
 
 
+class EmsConnectFlow(RepairsFlow):
+    """"Shall I connect to the EMS?" Ticked = yes. Not ticked = no, and the question does not come back (it can be changed later under Configure -> EMS)."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        # The first step gets the issue data, not a form: go to the form
+        return await self.async_step_confirm()
+
+    async def async_step_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        hub = get_hub(self.hass)
+        if hub is None:
+            return self.async_abort(reason="not_ready")
+        if user_input is not None:
+            await hub.async_set(aan=bool(user_input.get(CONF_EMS)), gevraagd=True)
+            return self.async_create_entry(data={})
+        return self.async_show_form(
+            step_id="confirm",
+            data_schema=vol.Schema({vol.Required(CONF_EMS, default=True): bool}),
+            description_placeholders={"found": ems_describe(self.hass.config.language, hub.scan())},
+        )
+
+
 async def async_create_fix_flow(
     hass: HomeAssistant, issue_id: str, data: dict[str, Any] | None
 ) -> RepairsFlow:
     """Called by Home Assistant when the user opens a fixable message."""
+    if issue_id == EMS_ISSUE_ID:
+        return EmsConnectFlow()
     return ExtrasFlow((data or {}).get("entry_id", ""))
 

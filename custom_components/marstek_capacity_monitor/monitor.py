@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import deque
+from copy import deepcopy
 from datetime import date, datetime, timedelta
 import json
 import logging
@@ -459,8 +460,12 @@ class BatteryMonitor:
         self._unsubs.clear()
         await self._store.async_save(self._data())
 
-    async def async_reset(self) -> None:
-        """Forget all measurements of this battery (service call)."""
+    async def async_reset(self, backup: bool = True) -> None:
+        """Forget all measurements of this battery (service call, or start
+        over with other sensors). A full back-up is written first; when that
+        fails nothing is cleared. Only the made-up demo data needs none."""
+        if backup:
+            await self.async_write_backup(None, "before-reset")
         if self._seed_task is not None and not self._seed_task.done():
             self._seed_task.cancel()
         self._history_until = None
@@ -573,25 +578,48 @@ class BatteryMonitor:
 
     async def async_restore(self, text: str, mode: str) -> dict[str, Any]:
         """Restore from a report or JSON export. mode: merge | replace.
-        A full back-up of the current data is always written first."""
-        incoming = mcm_export.parse(text)
+
+        The content is checked first, then a full back-up of the current data
+        is written, then the new data is applied and recalculated. Only when
+        that works it is saved; otherwise the old data stays and the file is
+        refused with ExportError."""
+        try:
+            incoming = mcm_export.parse(text)
+            data = incoming.get("data")
+            data = {} if data is None else data
+            mcm_export.check_data(data)
+        except mcm_export.ExportError:
+            raise
+        except (AttributeError, TypeError, KeyError) as err:
+            raise mcm_export.ExportError("damaged monitor data") from err
         await self.async_write_backup(None, "before-restore")
-        new_data = mcm_export.merge(self._data(), incoming.get("data") or {}, mode)
+        old = deepcopy(self._data())
+        try:
+            new_data = mcm_export.merge(deepcopy(old), data, mode)
+            records = data.get("records", [])
+            full = [r for r in records if is_full_discharge(r)]
+            self._apply(new_data)
+            self._recalculate()
+            self._update_status(force=True)
+            # a later back-up (before a reset) must still be possible
+            self.report_html("full")
+        except Exception as err:  # noqa: BLE001 - any broken content: keep the old data
+            _LOGGER.warning("%s: restore refused, the stored data is unchanged", self.entry.title, exc_info=True)
+            self._apply(old)
+            self._recalculate()
+            self._update_status(force=True)
+            raise mcm_export.ExportError("damaged monitor data") from err
         if self._seed_task is not None and not self._seed_task.done():
             self._seed_task.cancel()
-        self._apply(new_data)
         self._history_until = new_data.get("history_until")
         await self._store.async_save(self._data())
-        self._recalculate()
-        self._update_status(force=True)
-        full = [r for r in (incoming.get("data") or {}).get("records", []) if is_full_discharge(r)]
-        return {"variant": incoming.get("variant"), "records": len((incoming.get("data") or {}).get("records", [])), "full": len(full)}
+        return {"variant": incoming.get("variant"), "records": len(records), "full": len(full)}
 
     async def async_demo(self, scenario: str) -> None:
         """Fill the demo battery with one made-up situation (0.5.5)."""
         from . import demo
 
-        await self.async_reset()
+        await self.async_reset(backup=False)
         data = demo.build(scenario, self._now_ts(), self.spec.usable_kwh, self.spec.nominal_kwh)
         self._apply({**self._data(), **data})
         self._history_until = None
