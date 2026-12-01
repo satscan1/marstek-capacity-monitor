@@ -70,7 +70,7 @@ button_card_templates:
             title: 'Kapazität', nominal: 'Nennwert', usable: 'Nutzbar', measured: 'Gemessen',
             ofnew: 'noch verfügbar', expected: 'Herstellerangabe', spec: 'Herstellerangabe bei', margin: 'Abstand', floor: 'an Marstek melden',
             age: 'Jahre', cycles: 'Zyklen', trend: 'Trend', exp: 'Herst.',
-            until: 'Garantie bis', n: 'Messungen', lastDis: 'letzte vollständige Entladung', lastChg: 'letzte vollständige Ladung', loc: 'de-DE',
+            until: 'Garantie bis', n: 'Messungen', rej: (d, r) => `⚠ Entladung vom ${d} nicht gezählt: ${({restart: 'Home Assistant wurde neu gestartet', data_gap: 'kein Leistungswert empfangen'})[r] || 'Messung unterbrochen'}`, lastDis: 'letzte vollständige Entladung', lastChg: 'letzte vollständige Ladung', loc: 'de-DE',
             none: 'Noch keine vollständige Entladung gemessen (≥ 95 % → ≤ 15 %). Das kann im Winter eine Weile dauern.',
             missing: 'Sensor nicht gefunden:',
             status: {good: 'Gut', attention: 'Unter Herstellerangabe', critical: 'An Marstek melden (App)', no_measurement: 'Sammelt Daten', check_model: 'Modell prüfen', unconfirmed: 'Noch nicht bestätigt', check_power: 'Leistungssensor prüfen'},
@@ -134,7 +134,7 @@ button_card_templates:
             title: 'Capaciteit', nominal: 'Opgegeven', usable: 'Bruikbaar', measured: 'Gemeten',
             ofnew: 'nog beschikbaar', expected: 'Specificatie', spec: 'Specificatie fabrikant bij', margin: 'marge', floor: 'melden bij Marstek',
             age: 'jaar', cycles: 'cycli', trend: 'Trend', exp: 'spec.',
-            until: 'garantie t/m', n: 'metingen', lastDis: 'laatste volle ontlading', lastChg: 'laatste volle lading', loc: 'nl-NL',
+            until: 'garantie t/m', n: 'metingen', rej: (d, r) => `⚠ ontlading van ${d} niet meegeteld: ${({restart: 'Home Assistant is herstart', data_gap: 'geen vermogenswaarde ontvangen'})[r] || 'meting onderbroken'}`, lastDis: 'laatste volle ontlading', lastChg: 'laatste volle lading', loc: 'nl-NL',
             none: 'Nog geen volledige ontlading gemeten (≥95% → ≤15%). Dat kan in de winter even duren.',
             missing: 'Sensor niet gevonden:',
             status: {good: 'Goed', attention: 'Onder specificatie', critical: 'Melden bij Marstek (app)', no_measurement: 'Verzamelt data', check_model: 'Klopt het model?', unconfirmed: 'Nog niet bevestigd', check_power: 'Vermogensensor nakijken'},
@@ -198,7 +198,7 @@ button_card_templates:
             title: 'Capacity', nominal: 'Rated', usable: 'Usable', measured: 'Measured',
             ofnew: 'remaining', expected: 'Spec', spec: 'Manufacturer spec at', margin: 'margin', floor: 'report to Marstek',
             age: 'yr', cycles: 'cycles', trend: 'Trend', exp: 'spec',
-            until: 'warranty until', n: 'measurements', lastDis: 'last full discharge', lastChg: 'last full charge', loc: 'en-GB',
+            until: 'warranty until', n: 'measurements', rej: (d, r) => `⚠ discharge of ${d} not counted: ${({restart: 'Home Assistant restarted', data_gap: 'no power value received'})[r] || 'measurement interrupted'}`, lastDis: 'last full discharge', lastChg: 'last full charge', loc: 'en-GB',
             none: 'No full discharge measured yet (≥95% → ≤15%). This can take a while in winter.',
             missing: 'Sensor not found:',
             status: {good: 'Good', attention: 'Below spec', critical: 'Report to Marstek (app)', no_measurement: 'Collecting data', check_model: 'Check the model', unconfirmed: 'Not confirmed yet', check_power: 'Check the power sensor'},
@@ -331,8 +331,15 @@ button_card_templates:
 
           const dt = k => { const e = g(k); return e && !['unknown', 'unavailable', ''].includes(e.state)
             ? new Date(e.state).toLocaleString(T.loc, {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'}) : '–'; };
+          const lg = g('last_full_discharge');
+          const rejTs = lg && lg.attributes && lg.attributes.last_rejected_discharge;
+          const rejLine = rejTs ? `<div style="margin-top:4px;font-size:11px;color:${P.orange}">${T.rej(
+              new Date(rejTs).toLocaleString(T.loc, {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}),
+              lg.attributes.last_rejected_reason)}</div>` : '';
+          // A demo that gives neither date shows no dates
+          const dated = !variables.demo || g('last_full_charge') || lg;
           const foot = `<div style="margin-top:8px;font-size:11px;${muted}">
-              ${T.lastDis} ${dt('last_full_discharge')} · ${T.lastChg} ${dt('last_full_charge')}${variables.version ? ` · v${variables.version}` : ''}</div>`;
+              ${[dated ? `${T.lastChg} ${dt('last_full_charge')} · ${T.lastDis} ${dt('last_full_discharge')}` : '', variables.version ? `v${variables.version}` : ''].filter(x => x).join(' · ')}</div>${rejLine}`;
 
           // Is the monitor itself working? (status sensor)
           const ms = g('monitor_status');
@@ -415,7 +422,9 @@ button_card_templates:
           if (sh) {
             const A = T.soc, sa = sh.attributes;
             const tr = (sa.trend || []).slice(0, variables.months || 6);
-            const ago = sa.last_calibration ? Math.max(0, Math.floor((Date.now() - new Date(sa.last_calibration)) / 86400000)) : null;
+            // A demo can give the number of days itself, so it never gets old
+            const ago = variables.demo && sa.demo_days_ago != null ? Number(sa.demo_days_ago)
+              : sa.last_calibration ? Math.max(0, Math.floor((Date.now() - new Date(sa.last_calibration)) / 86400000)) : null;
             const last = sa.last_size > 0 ? A.last(f(sa.last_size, 0)) : sa.count ? A.lastNoFull : '';
             const lim = sa.limit_pct ?? 5;
             const head = sh.state === 'advies' ? A.advH(sa.count ?? 3, last) : sh.state === 'letop' ? A.letH(last) : sa.sensitivity === 'off' ? T.offH : A.okH(A.days(ago));

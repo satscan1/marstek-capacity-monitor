@@ -25,6 +25,22 @@ Das [Dashboard mit einem Klick](01-installation.de.md#am-schnellsten-dashboard-m
 
 Selbst anordnen? Verwende den Ansichtstyp **Abschnitte** (Sections) von Home Assistant. Ein Beispiel steht in [`dashboard/button-card/layout-sections.yaml`](../dashboard/button-card/layout-sections.yaml). Jede Karte bekommt ihre Breite über `grid_options`: in einem Abschnitt mit drei Spalten ist `columns: 12` ein Drittel und `columns: 24` zwei Drittel. Bei 4 Batterien nimm `columns: 18` pro Batterie.
 
+## Die Knopfreihe (ab 2.0.0)
+
+Das Dashboard mit einem Klick und das Dashboard in der Seitenleiste zeigen oben eine Knopfreihe und darunter die Kachel mit der Zeile **EMS-Verbindung**. Im eigenen Dashboard: **Karte hinzufügen** → nach **Marstek** suchen → *Marstek capacity (button row)* und *Marstek capacity (connect to EMS)*. Die fertigen button-card-Dashboards haben sie nicht. Die Screenshots auf dieser Seite stammen von vor 2.0.0 und zeigen sie nicht.
+
+| In der Reihe | Was es macht |
+|---|---|
+| **Mit EMS verbinden** | Der Schalter der [EMS-Anbindung](01-installation.de.md#ems-anbindung) mit seinem Stand. Standardmäßig aus. |
+| **Bericht** | Batterie wählen, dann vollständiges Backup (nur Administrator), anonym zum Teilen oder für Marstek. |
+| **Einstellungen** | Das Einstellungsfenster einer Batterie. Wer kein Administrator ist, bekommt den Dialog von Home Assistant. |
+| **Batterie hinzufügen** | Nur Administrator. Öffnet den Dialog zum Hinzufügen. Ein blauer Punkt: Es wurde eine Batterie gefunden, die noch nicht gemessen wird; das **(i)** nennt sie. |
+| **Experiment** | Nur Administrator. Der Tab Experiment des Einstellungsfensters. |
+| **Neue Version — zum Aktualisieren tippen** | Nur wenn die Seite noch eine ältere Karte nutzt. |
+| Datum und Code | Welche Karte die Seite nutzt. |
+
+**Bericht**, **Einstellungen** und **Experiment** erscheinen, sobald es eine Batterie gibt.
+
 ## Die Batteriekarte
 
 ![Batteriekarte mit Nummern](../screenshots/gallery/de/card-numbered-de.png)
@@ -36,7 +52,7 @@ Selbst anordnen? Verwende den Ansichtstyp **Abschnitte** (Sections) von Home Ass
 5. **Drei Kapazitäten**: *Nennwert* (auf dem Typenschild), *Nutzbar* (Nennwert abzüglich der Reserve, die die Batterie selbst behält) und *Gemessen* (was jetzt wirklich herauskommt, und wie viel Prozent der nutzbaren Kapazität das sind).
 6. **Balken**: die gemessene Kapazität, mit einem weißen Strich für die Herstellerangabe und einem roten Strich bei 75 %.
 7. **Abstand**: wie weit du über (+) oder unter (−) der Herstellerangabe liegst, mit Zyklen und Alter. Zeige darauf für die Herstellerangabe in kWh und woher die Zyklen vor der Überwachung kommen.
-8. **Letzte vollständige Entladung und Ladung** und die Version der Karte.
+8. **Letzte vollständige Ladung und letzte vollständige Entladung** und die Version der Karte. Wurde eine vollständige Entladung (≥ 95 % → ≤ 15 %) nach der zuletzt gezählten nicht gezählt, sagt das eine orange Zeile mit dem Grund: Home Assistant wurde neu gestartet, kein Leistungswert empfangen oder Messung unterbrochen (ab 2.0.0).
 
 **Das Diagramm** zeigt die jüngsten 3 Jahre. Jeder Punkt ist ein Monat: wie viel der nutzbaren Kapazität damals noch vorhanden war. ● gemessen, kalibriert · ○ weniger zuverlässig (in den 14 Tagen davor nicht ganz voll, oder Zellen kälter als 5 °C) · graue gestrichelte Linie: erwartet laut Herstellerangabe · rote gestrichelte Linie: an Marstek melden (75 %). Zeige auf einen Punkt für Wert, Herstellerangabe und Zelltemperatur in diesem Monat.
 

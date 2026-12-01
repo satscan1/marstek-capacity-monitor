@@ -51,6 +51,6 @@ Die echte Reserve ist die Entladetiefe: die Batterie nutzt etwa 90 % ihrer Zelle
 
 ## Wie sicher ist der Wert auf der Karte?
 
-- **Über 100 %:** grau mit „vorläufig", bis **5 Messungen hintereinander** über 100 % liegen, höchstens 3 Punkte auseinander. Danach grün mit „über neu".
+- **Über 100 %:** grau mit „vorläufig", bis **5 Messungen hintereinander** über 100 % liegen, höchstens 3 Punkte auseinander. Danach grün mit „über neu". Ab 2.0.0 bleibt er grün, bis 3 Messungen hintereinander aus dem Muster fallen; eine einzelne Ausreißermessung ändert nichts.
 - **Plötzlich mehr als 5 Punkte tiefer:** grau mit „noch nicht bestätigt". Echter Verschleiß geht langsam; so ein Sprung ist fast immer eine vorübergehend verschobene SOC-Anzeige (siehe oben). Bleibt der tiefere Wert 5 Messungen hintereinander, gilt er als echt. Erholt er sich, verschwindet der Hinweis von selbst.
 - **Seit Beginn der Messung:** die Veränderung gegenüber dem Mittelwert der ersten 3 Messungen dieses Monitors. So spielt es keine Rolle, ob eine Batterie bei 96 % oder bei 105 % begann.

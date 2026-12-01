@@ -202,13 +202,13 @@ function mcwInfo(text) {
 }
 
 class MarstekSettingsWindow {
-  constructor(card, entryId, lang, haUrl) {
+  constructor(card, entryId, lang, haUrl, tab) {
     this.card = card;
     this.entryId = entryId;
     this.lang = MCW_TEXT[lang] ? lang : "en";
     this.T = MCW_TEXT[this.lang];
     this.haUrl = haUrl;
-    this.s = { tab: "std", info: {}, errors: {}, msg: "", bad: false };
+    this.s = { tab: tab === "exp" ? "exp" : "std", info: {}, errors: {}, msg: "", bad: false };
     this.host = document.createElement("div");
     this.host.setAttribute("data-mc-settings", "");
     this.root = this.host.attachShadow({ mode: "open" });
@@ -782,7 +782,7 @@ class MarstekSettingsWindow {
   }
 }
 
-function mcOpenSettings(card, entryId, lang, haUrl) {
+function mcOpenSettings(card, entryId, lang, haUrl, tab) {
   if (window.__mcSettings) window.__mcSettings.close(true);
-  window.__mcSettings = new MarstekSettingsWindow(card, entryId, lang, haUrl);
+  window.__mcSettings = new MarstekSettingsWindow(card, entryId, lang, haUrl, tab);
 }

@@ -51,6 +51,6 @@ The real reserve is the depth of discharge: the battery uses about 90 % of its c
 
 ## How sure is the value on the card?
 
-- **Above 100 %:** grey with "provisional" until **5 measurements in a row** are above 100 %, no more than 3 points apart. Then green with "above new".
+- **Above 100 %:** grey with "provisional" until **5 measurements in a row** are above 100 %, no more than 3 points apart. Then green with "above new". From 2.0.0 it stays green until 3 measurements in a row fall out of the pattern; one odd measurement changes nothing.
 - **Suddenly more than 5 points lower:** grey with "not confirmed yet". Real wear is slow; a jump like this is nearly always an SOC meter that shifted for a while (see above). If the lower value holds for 5 measurements in a row, it counts as real. If it recovers, the note goes away by itself.
 - **Since monitoring began:** the change against the middle of the first 3 measurements of this monitor. So it does not matter whether a battery started at 96 % or at 105 %.

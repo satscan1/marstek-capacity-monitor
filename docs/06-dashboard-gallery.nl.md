@@ -25,6 +25,22 @@ Het [dashboard met één klik](01-installation.nl.md#snelste-manier-dashboard-me
 
 Zelf indelen? Gebruik hiervoor de standaardindeling van Home Assistant met **secties** ("Sections"). Een voorbeeld staat in [`dashboard/button-card/layout-sections.yaml`](../dashboard/button-card/layout-sections.yaml). Je geeft elke kaart een breedte met `grid_options`: in een sectie van drie kolommen is `columns: 12` een derde en `columns: 24` twee derde. Bij 4 batterijen gebruik je `columns: 18` per batterij.
 
+## De knoppenrij (vanaf 2.0.0)
+
+Het dashboard met één klik en het dashboard in de zijbalk tonen bovenaan een knoppenrij, met daaronder de tegel met de regel **EMS-koppeling**. In een eigen dashboard: **Kaart toevoegen** → zoek **Marstek** → *Marstek capacity (button row)* en *Marstek capacity (connect to EMS)*. De kant-en-klare button-card-dashboards hebben ze niet. De schermafbeeldingen op deze pagina zijn van vóór 2.0.0 en tonen ze niet.
+
+| In de rij | Wat het doet |
+|---|---|
+| **Aansluiten op EMS** | De schakelaar van de [EMS-koppeling](01-installation.nl.md#ems-koppeling), met de stand. Standaard uit. |
+| **Rapport** | Kies een batterij en dan een volledige back-up (alleen beheerder), anoniem om te delen, of voor Marstek. |
+| **Instellingen** | Het instellingenvenster van een batterij. Wie geen beheerder is, krijgt het scherm van Home Assistant. |
+| **Batterij toevoegen** | Alleen beheerder. Opent het scherm om een batterij toe te voegen. Een blauwe stip: er is een batterij gevonden die nog niet gemeten wordt; de **(i)** noemt welke. |
+| **Experiment** | Alleen beheerder. Het tabblad Experiment van het instellingenvenster. |
+| **Nieuwe versie — tik om te verversen** | Alleen als de pagina nog een oudere kaart gebruikt. |
+| Datum en code | Welke kaart de pagina gebruikt. |
+
+**Rapport**, **Instellingen** en **Experiment** verschijnen zodra er een batterij is.
+
 ## De batterijkaart
 
 ![Batterijkaart met nummers](../screenshots/gallery/card-numbered-nl.png)
@@ -36,7 +52,7 @@ Zelf indelen? Gebruik hiervoor de standaardindeling van Home Assistant met **sec
 5. **Drie capaciteiten**: *Opgegeven* (op het typeplaatje), *Bruikbaar* (opgegeven min de reserve die de batterij zelf vasthoudt) en *Gemeten* (wat er nu echt uitkomt, en hoeveel procent van bruikbaar dat is).
 6. **Balk**: de gemeten capaciteit, met een wit streepje voor de specificatie van de fabrikant en een rood streepje bij 75 %.
 7. **Marge**: hoeveel je boven (+) of onder (−) de specificatie zit, met het aantal cycli en de leeftijd. Wijs aan voor de specificatie in kWh en waar de cycli van vóór de monitoring vandaan komen.
-8. **Laatste volle ontlading en volle lading** en de versie van de kaart.
+8. **Laatste volle lading en laatste volle ontlading** en de versie van de kaart. Is een volledige ontlading (≥ 95 % → ≤ 15 %) na de laatst meegetelde niet meegeteld, dan zegt een oranje regel dat, met de reden: Home Assistant is herstart, geen vermogenswaarde ontvangen, of meting onderbroken (vanaf 2.0.0).
 
 **De grafiek** toont de meest recente 3 jaar. Elke stip is een maand: hoeveel van de bruikbare capaciteit er toen nog was. ● gemeten, geijkt · ○ minder betrouwbaar (in de 14 dagen ervoor niet helemaal vol, of cellen kouder dan 5 °C) · grijze stippellijn: verwacht volgens specificatie · rode stippellijn: melden bij Marstek (75 %). Wijs een stip aan voor het getal, de specificatie en de celtemperatuur in die maand.
 

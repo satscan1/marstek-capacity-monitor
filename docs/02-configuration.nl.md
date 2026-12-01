@@ -4,7 +4,7 @@
 
 Alle waarden stel je in bij het toevoegen van een batterij. Later wijzigen doe je met het **tandwiel ⚙ op de kaart** van de batterij (vanaf 1.0.0). Er opent een eigen venster met de tabbladen **Standaard** en **Experiment**, in kolommen per onderwerp: sensoren · batterij · meldingen en gegevens. Bij elke instelling staat een (i) met uitleg; **Opslaan** bewaart alles in één keer. Alleen een beheerder kan het venster openen. Het scherm van Home Assistant (**Instellingen → Apparaten en diensten → Marstek Capacity Monitor → Configureren**) blijft werken.
 
-**Andere sensor nodig?** Tandwiel ⚙ → **Sensoren** → **Kiezen**. De scan stelt de sensoren voor die hij vindt, met hun waarde van nu; of kies ze zelf. Je metingen blijven bij de batterij. Waren ze met een verkeerde sensor gemaakt, zet dan **Opnieuw beginnen met meten** aan.
+**Andere sensor nodig?** Tandwiel ⚙ → **Sensoren** → **Kiezen**. De scan stelt de sensoren voor die hij vindt, met hun waarde van nu; of kies ze zelf. Je metingen blijven bij de batterij. Waren ze met een verkeerde sensor gemaakt, zet dan **Opnieuw beginnen met meten** aan (eerst wordt een volledige back-up gemaakt).
 
 | Instelling | Standaard | Betekenis |
 |---|---|---|
@@ -24,6 +24,7 @@ Alle waarden stel je in bij het toevoegen van een batterij. Later wijzigen doe j
 | Gevoeligheid SOC-drift / celkalibratie | Normaal | Uit (alleen op de kaart), Ruim (SOC 8 %, cellen 3× normaal), Normaal (5 %, 2×) of Extra (3 %, 1,5×). Zie [Hoe het werkt](03-how-it-works.nl.md#seintjes-en-wegklikken-vanaf-05) |
 | Seintjes | aan | Bericht op je telefoon en onder Reparaties bij SOC-drift of celkalibratie, alleen bij een patroon. Uit = geen berichten; de kaart laat het wel zien. Zie [Hoe het werkt](03-how-it-works.nl.md#seintjes-en-wegklikken-vanaf-05) |
 | Menu-item in de zijbalk | aan | Vanaf 0.5.1: **Batterijcapaciteit** in de zijbalk, met al je batterijen. Geldt voor het hele menu-item: uit bij één batterij = geen menu-item. Zie [Installatie](01-installation.nl.md#vanzelf-in-de-zijbalk-vanaf-051) |
+| Aansluiten op EMS | uit | Vanaf 2.0.0, één instelling voor alle batterijen (**Configureren → EMS-koppeling**, of de schakelaar in de knoppenrij). Zie [EMS-koppeling](01-installation.nl.md#ems-koppeling) |
 
 ## Sensoren
 
@@ -39,8 +40,9 @@ Alle waarden stel je in bij het toevoegen van een batterij. Later wijzigen doe j
 | `sensor.marstek_mt1_cell_spread` | Alleen met celsensoren: verschil tussen hoogste en laagste cel na de laatste volle lading (mV). Attributen: `trend` (mediaan per maand, nieuw → oud) en `history` |
 | `sensor.marstek_mt1_soc_health` | SOC-drift: `ok` / `letop` / `advies`. Attributen: `count` (voorvallen in 45 dagen), `since`, `last_size` (%), `last_calibration` (laatst helemaal vol), `dismissed` (weggeklikt), `notify`, `trend` (per maand: `full_days`, `dev`, `b99`, `jump`, `hang`, `no_full_days`) |
 | `sensor.marstek_mt1_cell_health` | Alleen met celsensoren: celkalibratie `ok` / `letop` / `advies`. Attributen: `count`, `since`, `base_mv` (normaal, eerste 3 maanden), `limit_mv` (2× normaal), `last_mv`, `dismissed`, `notify`, `trend` (per maand: `spread_mv`, `n`, `rest_h`, `temp_c`) |
-| `sensor.marstek_mt1_last_full_discharge` · `_last_full_charge` | Datum en tijd van de laatste volledige ontlading (≥ 95 % → ≤ 15 %) en volledige lading (≤ 15 % → ≥ 95 %) |
+| `sensor.marstek_mt1_last_full_charge` · `_last_full_discharge` | Datum en tijd van de laatste volledige lading (≤ 15 % → ≥ 95 %) en volledige ontlading (≥ 95 % → ≤ 15 %) |
 | `sensor.marstek_mt1_nominal_capacity` · `_usable_capacity` · `_red_threshold` · `_warranty_end` · `_dc_discharged` | Diagnostiek. `_dc_discharged` toont ook welke sensoren gebruikt worden en hoe het teken is herkend |
+| `sensor.marstek_mt1_ems_capaciteit` · `_ems_cycli` (+ `_health`) | Alleen als de [EMS-koppeling](01-installation.nl.md#ems-koppeling) aan staat: de gedeelde capaciteit (kWh) en cycli |
 
 Na elke vastgelegde beurt verstuurt de integratie het event `marstek_capacity_monitor_session`. Daarmee kun je de records zelf doorsturen, bijvoorbeeld naar InfluxDB.
 
@@ -71,10 +73,12 @@ In het venster achter het tandwiel, blok **Gegevens**:
 * **Back-up maken**: alle metingen van de batterij in één bestand (.html). Het wordt gedownload naar het apparaat waarop je het venster gebruikt en ook bewaard in Home Assistant, in de map `marstek_capacity_monitor/backup`.
 * **Back-up terugzetten**: **Uitvoeren** en kies het bestand, dan **Samenvoegen** (alles van beide houden) of **Vervangen** (het bestand wint), en **Terugzetten**. Eerst wordt automatisch een back-up van de huidige gegevens gemaakt.
 
+Het bestand wordt eerst gecontroleerd. De teruggezette gegevens worden pas bewaard als de monitor ermee kan rekenen; een beschadigd bestand wordt geweigerd en je gegevens blijven zoals ze waren (vanaf 2.0.0).
+
 Een **rapport** (knop **Rapport** op de kaart) is iets anders: om te lezen en te delen, anoniem of voor Marstek.
 
 ## Metingen wissen
 
-In het venster achter het tandwiel: **Gegevens** → **Metingen wissen** (vraagt nog één keer). Of de actie `marstek_capacity_monitor.reset_measurements` met de batterij als doel. Dit kan niet ongedaan worden gemaakt; maak eerst een back-up.
+In het venster achter het tandwiel: **Gegevens** → **Metingen wissen** (vraagt nog één keer). Of de actie `marstek_capacity_monitor.reset_measurements` met de batterij als doel. Alleen een beheerder kan dit. Vanaf 2.0.0 wordt eerst een volledige back-up geschreven (map `marstek_capacity_monitor/backup`, bestandsnaam met `before-reset`), ook als je opnieuw begint met andere sensoren. Lukt de back-up niet, dan wordt er niets gewist. De metingen terughalen: **Back-up terugzetten** → **Vervangen**.
 
 Verwijder je een batterij uit de integratie, dan blijven de metingen in `.storage/` staan. Ze kunnen helpen bij een melding aan Marstek.

@@ -51,6 +51,6 @@ De echte reserve is de ontlaaddiepte: de batterij gebruikt ongeveer 90 % van zij
 
 ## Hoe zeker is de waarde op de kaart?
 
-- **Boven 100 %:** grijs met "voorlopig" tot **5 metingen achter elkaar** boven 100 % liggen, niet meer dan 3 punten uit elkaar. Daarna groen met "boven nieuw".
+- **Boven 100 %:** grijs met "voorlopig" tot **5 metingen achter elkaar** boven 100 % liggen, niet meer dan 3 punten uit elkaar. Daarna groen met "boven nieuw". Vanaf 2.0.0 blijft hij groen tot 3 metingen achter elkaar buiten het patroon vallen; één rare meting verandert niets.
 - **Ineens meer dan 5 punten lager:** grijs met "nog niet bevestigd". Echte slijtage gaat langzaam; zo'n sprong is bijna altijd een tijdelijk verschoven SOC-meter (zie hierboven). Blijft de lagere waarde 5 metingen achter elkaar, dan telt hij als echt. Herstelt hij, dan verdwijnt de melding vanzelf.
 - **Sinds begin meting:** de verandering ten opzichte van het midden van de eerste 3 metingen van deze monitor. Zo maakt het niet uit of een batterij op 96 % of op 105 % begon.

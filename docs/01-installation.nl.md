@@ -36,8 +36,10 @@ Kopieer `custom_components/marstek_capacity_monitor` naar `/config/custom_compon
 
 Ga naar **Instellingen → Apparaten en diensten → Voeg integratie toe → Marstek Capacity Monitor**.
 
+Staat de knoppenrij al op je dashboard, dan kan het als beheerder ook met de knop **Batterij toevoegen** (na **Instellingen**). Home Assistant vraagt eerst of je de integratie wilt instellen; daarna volgen dezelfde stappen. Een blauwe stip op de knop betekent dat de monitor in Home Assistant een batterij vindt die nog niet gemeten wordt; de **(i)** ernaast noemt welke. Voor de stip tellen kopieën niet mee: een laadtoestand uit een template-sensor, en sensoren op het apparaat (of met de vermogenssensor) van een batterij die je al meet. In het toevoegscherm staan ze wel. Controleer of het geen kopie is van sensoren van een batterij die je al meet.
+
 1. Kies een gevonden batterij, of kies zelf de sensoren.
-2. Controleer de korte code (`mt1` … `mt6`), de naam en de twee sensoren. Optioneel: de hoogste en laagste celspanning, voor de [celbalans](03-how-it-works.nl.md#celbalans). Die worden ingevuld als de scan ze vindt.
+2. Controleer de korte code (`mt1` … `mt9`), de naam en de twee sensoren. Optioneel: de hoogste en laagste celspanning, voor de [celbalans](03-how-it-works.nl.md#celbalans). Die worden ingevuld als de scan ze vindt.
 3. Kies het model en vul de installatiedatum in. Bij een bekend model (Venus E v1/v2, v3, 4.0, Max of Pro, Venus C of Venus D) worden de fabrieksgegevens voor je ingevuld (Venus D en Venus E Pro: ook het aantal pakketten). Bij een ander model vul je de fabrieksgegevens zelf in.
    Een **Venus C** kan zich melden met dezelfde code als een Venus E v1/v2. Kies dan zelf **Venus C**, ook als Venus E v1 / v2 al is aangevinkt.
 
@@ -51,7 +53,7 @@ Vanaf versie 0.4.0 heeft de integratie zijn eigen kaarten. Je hoeft niets extra'
 
 ### Vanzelf in de zijbalk (vanaf 0.5.1)
 
-Na het toevoegen van de eerste batterij en een herstart staat **Batterijcapaciteit** vanzelf in de zijbalk, met al je batterijen erin (1 tot 6, in de [indeling](06-dashboard-gallery.nl.md#indeling) van de galerij). Je hoeft niets in te stellen. Dit dashboard pas je niet aan; wil je een eigen indeling, maak dan zelf een dashboard zoals hieronder.
+Na het toevoegen van de eerste batterij en een herstart staat **Batterijcapaciteit** vanzelf in de zijbalk, met al je batterijen erin (1 tot 9, in de [indeling](06-dashboard-gallery.nl.md#indeling) van de galerij). Je hoeft niets in te stellen. Dit dashboard pas je niet aan; wil je een eigen indeling, maak dan zelf een dashboard zoals hieronder.
 
 - **Uitzetten:** tandwiel ⚙ op de kaart → **Menu-item in de zijbalk**. Staat het bij één batterij uit, dan verdwijnt het hele menu-item.
 - **Verborgen of op de verkeerde plek?** Houd **Home Assistant** bovenaan de zijbalk ingedrukt (of ga naar je profiel → zijbalk aanpassen). Daar zet je items terug, verberg je ze of verschuif je ze. Dat geldt per apparaat: op je telefoon stel je het apart in.
@@ -63,7 +65,7 @@ Na het toevoegen van de eerste batterij en een herstart staat **Batterijcapacite
 2. Kies onderaan, bij **Community-dashboards**, **Marstek battery capacity**.
 3. Geef het een naam (bijvoorbeeld *Batterijcapaciteit*) en klik op **Maak aan**.
 
-Het dashboard zet je batterijen vanzelf in de [indeling](06-dashboard-gallery.nl.md#indeling) van de galerij, voor 1 tot 6 batterijen. Voeg je later een batterij toe, dan staat die er ook vanzelf bij.
+Het dashboard zet je batterijen vanzelf in de [indeling](06-dashboard-gallery.nl.md#indeling) van de galerij, voor 1 tot 9 batterijen. Voeg je later een batterij toe, dan staat die er ook vanzelf bij.
 
 Deze keuze zit in Home Assistant 2026.5 en nieuwer. Met een oudere versie: maak een **Leeg nieuw dashboard**, open het, klik op het **potlood**, dan op de **drie puntjes → Ruwe configuratie-editor**, vervang alles door deze twee regels en sla op:
 
@@ -78,6 +80,8 @@ Open je dashboard, klik op het **potlood** en dan op **Voeg kaart toe**. Zoek op
 
 - **Marstek capacity (battery)**: één batterij, met de grafiek. Zonder instelling pakt hij je eerste batterij.
 - **Marstek capacity (overview)**: al je batterijen per maand.
+- **Marstek capacity (button row)** (vanaf 2.0.0): zie [De knoppenrij](06-dashboard-gallery.nl.md#de-knoppenrij-vanaf-200).
+- **Marstek capacity (connect to EMS)** (vanaf 2.0.0): de tegel van de [EMS-koppeling](#ems-koppeling).
 
 De kaarten vinden je batterijen, hun namen en de taal van Home Assistant zelf. Wil je iets anders, dan kan dat in de code-editor van de kaart:
 
@@ -101,7 +105,7 @@ Deze kaarten gebruiken [button-card](https://github.com/custom-cards/button-card
 
 #### Kant-en-klaar dashboard met button-card
 
-In [`dashboard/ready-made/nl/`](../dashboard/ready-made/nl/) staat per aantal batterijen een compleet dashboard: `1-batterij.yaml` tot en met `6-batterijen.yaml`. Alles staat er al in, in de [indeling](06-dashboard-gallery.nl.md#indeling) van de galerij.
+In [`dashboard/ready-made/nl/`](../dashboard/ready-made/nl/) staat per aantal batterijen een compleet dashboard: `1-batterij.yaml` tot en met `9-batterijen.yaml`. Alles staat er al in, in de [indeling](06-dashboard-gallery.nl.md#indeling) van de galerij.
 
 1. Ga naar **Instellingen → Dashboards → Voeg dashboard toe → Leeg nieuw dashboard**. Geef het een naam, bijvoorbeeld *Batterijcapaciteit*, en open het.
 2. Klik rechtsboven op het **potlood**, dan op de **drie puntjes → Ruwe configuratie-editor**.
@@ -119,3 +123,38 @@ Hoe je de kaarten naast elkaar zet en wat alles op de kaart betekent: [06 – Da
 #### Alleen standaardkaarten van Home Assistant
 
 In [`dashboard/standard/`](../dashboard/standard/) staan een entiteitenkaart en een statistiekgrafiek (nog beschikbaar tegenover specificatie per maand) die met de standaardkaarten van Home Assistant werken. Toevoegen gaat zoals bij stap 2 van *In een bestaand dashboard*.
+
+## EMS-koppeling
+
+*Vanaf 2.0.0.* Gebruik je meer SatScan-apps in Home Assistant, dan kan de monitor zijn resultaten met die apps delen. **De schakelaar staat standaard uit.** Gebruik je geen andere SatScan-apps, laat hem dan gewoon uit: de monitor meet en werkt dan precies zoals zonder de koppeling.
+
+### Wat het doet
+
+Staat de koppeling aan, dan deelt de monitor per batterij:
+
+* de **capaciteit** (kWh): de gemeten capaciteit als de laatste meting hooguit 7 dagen oud is. Anders deelt hij de bruikbare capaciteit uit je instellingen, en zegt erbij dat het de instelling is;
+* het aantal **cycli** sinds aanschaf.
+
+Daarvoor komen er per batterij twee sensoren bij, elk met een gezondheidssensor: `sensor.marstek_mt1_ems_capaciteit` en `sensor.marstek_mt1_ems_cycli` (gezondheid: dezelfde naam met `_health`). Ze worden bijgewerkt als er iets verandert, en minstens elk uur. De demobatterij wordt nooit gedeeld. Er gaat niets buiten je Home Assistant.
+
+Staat de koppeling aan, dan leest de monitor ook één gegeven van een andere app: of de coördinerende app aanwezig is.
+
+### Aan- en uitzetten
+
+* met de schakelaar **Aansluiten op EMS** in de [knoppenrij](06-dashboard-gallery.nl.md#de-knoppenrij-vanaf-200), of
+* onder **Instellingen → Apparaten en diensten → Marstek Capacity Monitor → Configureren → EMS-koppeling**.
+
+De keuze geldt voor alle batterijen. Vindt de monitor een andere SatScan-app terwijl de koppeling uit staat, dan vraagt hij één keer onder **Instellingen → Reparaties**: *Zal ik aansluiten op het EMS?* Het vakje is aangevinkt; haal het vinkje weg en verzend om nee te antwoorden. De vraag komt dan niet meer terug. Zet je de koppeling uit, dan verdwijnen de extra sensoren weer.
+
+### De kleuren van de statusregel
+
+In de tegel staat de regel **EMS-koppeling**. Met de **(i)** ernaast zie je de stand per batterij.
+
+| Kleur | Op de kaart | Betekenis |
+|---|---|---|
+| Grijs | uit | De koppeling staat uit. Er wordt niets gedeeld en niets van andere apps gelezen. |
+| Groen | alles in orde | Alle gedeelde waarden zijn in orde en de coördinerende app is gevonden. |
+| Oranje | verbonden, niet alles werkt | De koppeling staat aan, maar een gedeelde waarde is geblokkeerd of ontbreekt, of de coördinerende app is niet gevonden of niet actueel. |
+| Rood | verbonden, niets gedeeld | De koppeling staat aan, maar door fouten wordt er niets gedeeld, of er is geen batterij om te delen. |
+
+Zonder de coördinerende app blijft de regel oranje, ook als het delen zelf goed gaat. Dat zegt niets over je batterij.

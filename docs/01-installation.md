@@ -36,8 +36,10 @@ Copy `custom_components/marstek_capacity_monitor` to `/config/custom_components/
 
 Go to **Settings → Devices & services → Add integration → Marstek Capacity Monitor**.
 
+When the button row is on your dashboard, an administrator can also use the button **Add battery** (after **Settings**). Home Assistant first asks whether you want to set up the integration; then the same steps follow. A blue dot on the button means that the monitor finds a battery in Home Assistant that is not measured yet; the **(i)** next to it names which one. Copies do not count for the dot: a state of charge from a template sensor, and sensors on the device (or with the power sensor) of a battery you already measure. The add form still lists them. Check that it is not a copy of the sensors of a battery you already measure.
+
 1. Pick a battery that was found, or choose the sensors yourself.
-2. Check the short id (`mt1` … `mt6`), the name and the two sensors. Optional: the highest and lowest cell voltage, for the [cell balance check](03-how-it-works.md#cell-balance). These are filled in when the scan finds them.
+2. Check the short id (`mt1` … `mt9`), the name and the two sensors. Optional: the highest and lowest cell voltage, for the [cell balance check](03-how-it-works.md#cell-balance). These are filled in when the scan finds them.
 3. Choose the model and fill in the installation date. For a known model (Venus E v1/v2, v3, 4.0, Max or Pro, Venus C or Venus D) the factory data are filled in for you (Venus D and Venus E Pro: also the number of packs). For another model you enter the factory data yourself.
    A **Venus C** can report the same code as a Venus E v1/v2. Then pick **Venus C** yourself, also when Venus E v1 / v2 is already selected.
 
@@ -51,7 +53,7 @@ From version 0.4.0 the integration has its own cards. You do not need to install
 
 ### In the sidebar by itself (from 0.5.1)
 
-After adding the first battery and a restart, **Battery capacity** appears in the sidebar by itself, with all your batteries in it (1 to 6, in the [layout](06-dashboard-gallery.md#layout) of the gallery). Nothing to set up. You cannot change this dashboard; for a layout of your own, make a dashboard yourself as described below.
+After adding the first battery and a restart, **Battery capacity** appears in the sidebar by itself, with all your batteries in it (1 to 9, in the [layout](06-dashboard-gallery.md#layout) of the gallery). Nothing to set up. You cannot change this dashboard; for a layout of your own, make a dashboard yourself as described below.
 
 - **Turn it off:** gear ⚙ on the card → **Menu item in the sidebar**. Off for one battery means the whole menu item disappears.
 - **Hidden or in the wrong place?** Long-press **Home Assistant** at the top of the sidebar (or go to your profile → change the sidebar). There you bring items back, hide them or move them. This is per device: set it separately on your phone.
@@ -63,7 +65,7 @@ After adding the first battery and a restart, **Battery capacity** appears in th
 2. At the bottom, under **Community dashboards**, pick **Marstek battery capacity**.
 3. Give it a name (for example *Battery capacity*) and click **Create**.
 
-The dashboard puts your batteries in the [layout](06-dashboard-gallery.md#layout) of the gallery by itself, for 1 to 6 batteries. If you add a battery later, it appears by itself too.
+The dashboard puts your batteries in the [layout](06-dashboard-gallery.md#layout) of the gallery by itself, for 1 to 9 batteries. If you add a battery later, it appears by itself too.
 
 This choice is in Home Assistant 2026.5 and newer. With an older version: make a **New dashboard from scratch**, open it, click the **pencil**, then the **three dots → Raw configuration editor**, replace everything with these two lines and save:
 
@@ -78,6 +80,8 @@ Open your dashboard, click the **pencil** and then **Add card**. Search for **Ma
 
 - **Marstek capacity (battery)**: one battery, with the chart. Without settings it takes your first battery.
 - **Marstek capacity (overview)**: all your batteries per month.
+- **Marstek capacity (button row)** (from 2.0.0): see [The button row](06-dashboard-gallery.md#the-button-row-from-200).
+- **Marstek capacity (connect to EMS)** (from 2.0.0): the tile of the [EMS connection](#ems-connection).
 
 The cards find your batteries, their names and the Home Assistant language by themselves. To change something, use the card's code editor:
 
@@ -101,7 +105,7 @@ These cards use [button-card](https://github.com/custom-cards/button-card). Inst
 
 #### Ready-made dashboard with button-card
 
-[`dashboard/ready-made/en/`](../dashboard/ready-made/en/) has a complete dashboard per number of batteries: `1-battery.yaml` up to `6-batteries.yaml`. Everything is in it, in the [layout](06-dashboard-gallery.md#layout) of the gallery.
+[`dashboard/ready-made/en/`](../dashboard/ready-made/en/) has a complete dashboard per number of batteries: `1-battery.yaml` up to `9-batteries.yaml`. Everything is in it, in the [layout](06-dashboard-gallery.md#layout) of the gallery.
 
 1. Go to **Settings → Dashboards → Add dashboard → New dashboard from scratch**. Give it a name, for example *Battery capacity*, and open it.
 2. Click the **pencil** at the top right, then the **three dots → Raw configuration editor**.
@@ -119,3 +123,38 @@ How to arrange the cards and what everything on the card means: [06 – Dashboar
 #### Only Home Assistant standard cards
 
 [`dashboard/standard/`](../dashboard/standard/) has an entities card and a statistics graph (remaining capacity vs spec per month) that work with Home Assistant's standard cards. Add them as in step 2 of *In an existing dashboard*.
+
+## EMS connection
+
+*From 2.0.0.* If you use more SatScan apps in Home Assistant, the monitor can share its results with them. **The switch is off by default.** If you use no other SatScan apps, simply leave it off: the monitor then measures and works exactly as it does without the connection.
+
+### What it does
+
+When the connection is on, the monitor shares for every battery:
+
+* the **capacity** (kWh): the measured capacity when the latest measurement is at most 7 days old. Otherwise it shares the usable capacity from your settings, and says that it is the setting;
+* the number of **cycles** since purchase.
+
+For this it adds two sensors per battery, each with a health sensor: `sensor.marstek_mt1_ems_capaciteit` and `sensor.marstek_mt1_ems_cycli` (health: the same name with `_health`). They are updated when something changes, and at least once an hour. The demo battery is never shared. Nothing leaves your Home Assistant.
+
+While the connection is on, the monitor also reads one thing from another app: whether the coordinating app is there.
+
+### Turning it on and off
+
+* with the switch **Connect to EMS** in the [button row](06-dashboard-gallery.md#the-button-row-from-200), or
+* under **Settings → Devices & services → Marstek Capacity Monitor → Configure → EMS connection**.
+
+The choice is for all batteries. When the monitor finds another SatScan app while the connection is off, it asks once under **Settings → Repairs**: *Shall I connect to the EMS?* The box is ticked; untick it and submit to answer no. The question then does not come back. When you turn the connection off, the extra sensors disappear again.
+
+### The colours of the status line
+
+The tile has a line **EMS coupling**. The **(i)** next to it shows the state per battery.
+
+| Colour | On the card | Meaning |
+|---|---|---|
+| Grey | off | The connection is off. Nothing is shared and nothing is read from other apps. |
+| Green | all fine | All shared values are fine and the coordinating app is found. |
+| Orange | connected, not everything works | The connection is on, but a shared value is blocked or missing, or the coordinating app is not found or not up to date. |
+| Red | connected, nothing shared | The connection is on, but because of errors nothing is shared, or there is no battery to share. |
+
+Without the coordinating app the line stays orange, even when sharing itself works. That says nothing about your battery.

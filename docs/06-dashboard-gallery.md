@@ -25,6 +25,22 @@ The [one-click dashboard](01-installation.md#quickest-way-dashboard-in-one-click
 
 Arranging it yourself? Use Home Assistant's standard **Sections** layout. An example is in [`dashboard/button-card/layout-sections.yaml`](../dashboard/button-card/layout-sections.yaml). Give each card a width with `grid_options`: in a section three columns wide, `columns: 12` is one third and `columns: 24` is two thirds. With 4 batteries use `columns: 18` per battery.
 
+## The button row (from 2.0.0)
+
+The one-click dashboard and the dashboard in the sidebar show a button row at the top, and under it the tile with the line **EMS coupling**. In your own dashboard: **Add card** → search **Marstek** → *Marstek capacity (button row)* and *Marstek capacity (connect to EMS)*. The ready-made button-card dashboards do not have them. The screenshots on this page were made before 2.0.0 and do not show them.
+
+| In the row | What it does |
+|---|---|
+| **Connect to EMS** | The switch of the [EMS connection](01-installation.md#ems-connection), with its state. Off by default. |
+| **Report** | Choose a battery, then a full back-up (administrator only), anonymous to share, or for Marstek. |
+| **Settings** | The settings window of a battery. Someone who is not an administrator gets the screen of Home Assistant. |
+| **Add battery** | Administrator only. Opens the form to add a battery. A blue dot: a battery is found that is not measured yet; the **(i)** names it. |
+| **Experiment** | Administrator only. The tab Experiment of the settings window. |
+| **New version — tap to refresh** | Only when the page still runs an older card. |
+| Date and code | Which card the page runs. |
+
+**Report**, **Settings** and **Experiment** appear once there is a battery.
+
 ## The battery card
 
 ![Battery card with numbers](../screenshots/gallery/card-numbered-en.png)
@@ -36,7 +52,7 @@ Arranging it yourself? Use Home Assistant's standard **Sections** layout. An exa
 5. **Three capacities**: *Rated* (on the type plate), *Usable* (rated minus the reserve the battery keeps) and *Measured* (what really comes out now, and what percentage of usable that is).
 6. **Bar**: the measured capacity, with a white mark for the manufacturer spec and a red mark at 75 %.
 7. **Margin**: how far above (+) or below (−) the manufacturer spec you are, with the cycles and the age. Point at it for the spec in kWh and where the cycles before monitoring come from.
-8. **Last full discharge and full charge** and the version of the card.
+8. **Last full charge and last full discharge** and the version of the card. When a full discharge (≥ 95 % → ≤ 15 %) after the last counted one was not counted, an orange line says so, with the reason: Home Assistant restarted, no power value received, or measurement interrupted (from 2.0.0).
 
 **The chart** shows the most recent 3 years. Each dot is one month: how much of the usable capacity was left. ● measured, calibrated · ○ less reliable (not completely full in the 14 days before, or cells colder than 5 °C) · grey dashed line: expected per spec · red dashed line: report to Marstek (75 %). Point at a dot for the value, the spec and the cell temperature that month.
 
