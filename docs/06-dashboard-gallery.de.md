@@ -27,11 +27,11 @@ Selbst anordnen? Verwende den Ansichtstyp **Abschnitte** (Sections) von Home Ass
 
 ## Die Knopfreihe (ab 2.0.0)
 
-Das Dashboard mit einem Klick und das Dashboard in der Seitenleiste zeigen oben eine Knopfreihe und darunter die Kachel mit der Zeile **EMS-Verbindung**. Im eigenen Dashboard: **Karte hinzufügen** → nach **Marstek** suchen → *Marstek capacity (button row)* und *Marstek capacity (connect to EMS)*. Die fertigen button-card-Dashboards haben sie nicht. Die Screenshots auf dieser Seite stammen von vor 2.0.0 und zeigen sie nicht.
+Das Dashboard mit einem Klick und das Dashboard in der Seitenleiste zeigen oben eine Knopfreihe. Im eigenen Dashboard: **Karte hinzufügen** → nach **Marstek** suchen → *Marstek capacity (button row)*. Die fertigen button-card-Dashboards haben sie nicht. Die Screenshots auf dieser Seite stammen von vor 2.0.0 und zeigen sie nicht.
 
 | In der Reihe | Was es macht |
 |---|---|
-| **Mit EMS verbinden** | Der Schalter der [EMS-Anbindung](01-installation.de.md#ems-anbindung) mit seinem Stand. Standardmäßig aus. |
+| **Mit EMS verbinden** | Der Schalter der [EMS-Anbindung](01-installation.de.md#ems-anbindung) mit seinem Stand und dem [Statuspunkt](01-installation.de.md#der-statuspunkt). Standardmäßig aus. |
 | **Bericht** | Batterie wählen, dann vollständiges Backup (nur Administrator), anonym zum Teilen oder für Marstek. |
 | **Einstellungen** | Das Einstellungsfenster einer Batterie. Wer kein Administrator ist, bekommt den Dialog von Home Assistant. |
 | **Batterie hinzufügen** | Nur Administrator. Öffnet den Dialog zum Hinzufügen. Ein blauer Punkt: Es wurde eine Batterie gefunden, die noch nicht gemessen wird; das **(i)** nennt sie. |

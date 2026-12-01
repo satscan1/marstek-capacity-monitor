@@ -27,11 +27,11 @@ Arranging it yourself? Use Home Assistant's standard **Sections** layout. An exa
 
 ## The button row (from 2.0.0)
 
-The one-click dashboard and the dashboard in the sidebar show a button row at the top, and under it the tile with the line **EMS coupling**. In your own dashboard: **Add card** → search **Marstek** → *Marstek capacity (button row)* and *Marstek capacity (connect to EMS)*. The ready-made button-card dashboards do not have them. The screenshots on this page were made before 2.0.0 and do not show them.
+The one-click dashboard and the dashboard in the sidebar show a button row at the top. In your own dashboard: **Add card** → search **Marstek** → *Marstek capacity (button row)*. The ready-made button-card dashboards do not have it. The screenshots on this page were made before 2.0.0 and do not show it.
 
 | In the row | What it does |
 |---|---|
-| **Connect to EMS** | The switch of the [EMS connection](01-installation.md#ems-connection), with its state. Off by default. |
+| **Connect to EMS** | The switch of the [EMS connection](01-installation.md#ems-connection), with its state and the [status dot](01-installation.md#the-status-dot). Off by default. |
 | **Report** | Choose a battery, then a full back-up (administrator only), anonymous to share, or for Marstek. |
 | **Settings** | The settings window of a battery. Someone who is not an administrator gets the screen of Home Assistant. |
 | **Add battery** | Administrator only. Opens the form to add a battery. A blue dot: a battery is found that is not measured yet; the **(i)** names it. |

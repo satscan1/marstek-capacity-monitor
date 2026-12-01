@@ -81,7 +81,6 @@ Open je dashboard, klik op het **potlood** en dan op **Voeg kaart toe**. Zoek op
 - **Marstek capacity (battery)**: één batterij, met de grafiek. Zonder instelling pakt hij je eerste batterij.
 - **Marstek capacity (overview)**: al je batterijen per maand.
 - **Marstek capacity (button row)** (vanaf 2.0.0): zie [De knoppenrij](06-dashboard-gallery.nl.md#de-knoppenrij-vanaf-200).
-- **Marstek capacity (connect to EMS)** (vanaf 2.0.0): de tegel van de [EMS-koppeling](#ems-koppeling).
 
 De kaarten vinden je batterijen, hun namen en de taal van Home Assistant zelf. Wil je iets anders, dan kan dat in de code-editor van de kaart:
 
@@ -137,7 +136,7 @@ Staat de koppeling aan, dan deelt de monitor per batterij:
 
 Daarvoor komen er per batterij twee sensoren bij, elk met een gezondheidssensor: `sensor.marstek_mt1_ems_capaciteit` en `sensor.marstek_mt1_ems_cycli` (gezondheid: dezelfde naam met `_health`). Ze worden bijgewerkt als er iets verandert, en minstens elk uur. De demobatterij wordt nooit gedeeld. Er gaat niets buiten je Home Assistant.
 
-Staat de koppeling aan, dan leest de monitor ook één gegeven van een andere app: of de coördinerende app aanwezig is.
+Staat de koppeling aan, dan kijkt de monitor of er een andere SatScan-app is geïnstalleerd (HESC of Batterijplan Pro).
 
 ### Aan- en uitzetten
 
@@ -146,15 +145,15 @@ Staat de koppeling aan, dan leest de monitor ook één gegeven van een andere ap
 
 De keuze geldt voor alle batterijen. Vindt de monitor een andere SatScan-app terwijl de koppeling uit staat, dan vraagt hij één keer onder **Instellingen → Reparaties**: *Zal ik aansluiten op het EMS?* Het vakje is aangevinkt; haal het vinkje weg en verzend om nee te antwoorden. De vraag komt dan niet meer terug. Zet je de koppeling uit, dan verdwijnen de extra sensoren weer.
 
-### De kleuren van de statusregel
+### De statusstip
 
-In de tegel staat de regel **EMS-koppeling**. Met de **(i)** ernaast zie je de stand per batterij.
+De schakelaar **Aansluiten op EMS** in de knoppenrij heeft een gekleurde stip. Houd de muis boven de schakelaar of de stip en je leest wat de kleur betekent, wat er gedeeld wordt, welke apps gevonden zijn en, bij oranje of rood, welke waarde het probleem geeft. Op een telefoon of tablet tik op de stip: je ziet dezelfde uitleg en de schakelaar wordt niet bediend.
 
-| Kleur | Op de kaart | Betekenis |
-|---|---|---|
-| Grijs | uit | De koppeling staat uit. Er wordt niets gedeeld en niets van andere apps gelezen. |
-| Groen | alles in orde | Alle gedeelde waarden zijn in orde en de coördinerende app is gevonden. |
-| Oranje | verbonden, niet alles werkt | De koppeling staat aan, maar een gedeelde waarde is geblokkeerd of ontbreekt, of de coördinerende app is niet gevonden of niet actueel. |
-| Rood | verbonden, niets gedeeld | De koppeling staat aan, maar door fouten wordt er niets gedeeld, of er is geen batterij om te delen. |
+| Kleur | Betekenis |
+|---|---|
+| Grijs | De koppeling staat uit. Er wordt niets gedeeld. |
+| Groen | De koppeling staat aan, alle gedeelde waarden zijn in orde en er is minstens één andere SatScan-app gevonden (HESC of Batterijplan Pro). |
+| Oranje | De koppeling staat aan, maar een gedeelde waarde is geblokkeerd, ontbreekt of geeft een fout, of er is geen andere SatScan-app gevonden. |
+| Rood | De koppeling staat aan, maar door fouten wordt er niets gedeeld, of er is geen batterij om te delen. |
 
-Zonder de coördinerende app blijft de regel oranje, ook als het delen zelf goed gaat. Dat zegt niets over je batterij.
+Een nieuw geïnstalleerde app wordt binnen tien minuten gezien. Vlak na een herstart kan de stip ongeveer anderhalve minuut oranje zijn.

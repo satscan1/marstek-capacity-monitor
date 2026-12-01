@@ -27,11 +27,11 @@ Zelf indelen? Gebruik hiervoor de standaardindeling van Home Assistant met **sec
 
 ## De knoppenrij (vanaf 2.0.0)
 
-Het dashboard met één klik en het dashboard in de zijbalk tonen bovenaan een knoppenrij, met daaronder de tegel met de regel **EMS-koppeling**. In een eigen dashboard: **Kaart toevoegen** → zoek **Marstek** → *Marstek capacity (button row)* en *Marstek capacity (connect to EMS)*. De kant-en-klare button-card-dashboards hebben ze niet. De schermafbeeldingen op deze pagina zijn van vóór 2.0.0 en tonen ze niet.
+Het dashboard met één klik en het dashboard in de zijbalk tonen bovenaan een knoppenrij. In een eigen dashboard: **Kaart toevoegen** → zoek **Marstek** → *Marstek capacity (button row)*. De kant-en-klare button-card-dashboards hebben die niet. De schermafbeeldingen op deze pagina zijn van vóór 2.0.0 en tonen hem niet.
 
 | In de rij | Wat het doet |
 |---|---|
-| **Aansluiten op EMS** | De schakelaar van de [EMS-koppeling](01-installation.nl.md#ems-koppeling), met de stand. Standaard uit. |
+| **Aansluiten op EMS** | De schakelaar van de [EMS-koppeling](01-installation.nl.md#ems-koppeling), met de stand en de [statusstip](01-installation.nl.md#de-statusstip). Standaard uit. |
 | **Rapport** | Kies een batterij en dan een volledige back-up (alleen beheerder), anoniem om te delen, of voor Marstek. |
 | **Instellingen** | Het instellingenvenster van een batterij. Wie geen beheerder is, krijgt het scherm van Home Assistant. |
 | **Batterij toevoegen** | Alleen beheerder. Opent het scherm om een batterij toe te voegen. Een blauwe stip: er is een batterij gevonden die nog niet gemeten wordt; de **(i)** noemt welke. |

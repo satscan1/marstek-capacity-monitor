@@ -81,7 +81,6 @@ Open your dashboard, click the **pencil** and then **Add card**. Search for **Ma
 - **Marstek capacity (battery)**: one battery, with the chart. Without settings it takes your first battery.
 - **Marstek capacity (overview)**: all your batteries per month.
 - **Marstek capacity (button row)** (from 2.0.0): see [The button row](06-dashboard-gallery.md#the-button-row-from-200).
-- **Marstek capacity (connect to EMS)** (from 2.0.0): the tile of the [EMS connection](#ems-connection).
 
 The cards find your batteries, their names and the Home Assistant language by themselves. To change something, use the card's code editor:
 
@@ -137,7 +136,7 @@ When the connection is on, the monitor shares for every battery:
 
 For this it adds two sensors per battery, each with a health sensor: `sensor.marstek_mt1_ems_capaciteit` and `sensor.marstek_mt1_ems_cycli` (health: the same name with `_health`). They are updated when something changes, and at least once an hour. The demo battery is never shared. Nothing leaves your Home Assistant.
 
-While the connection is on, the monitor also reads one thing from another app: whether the coordinating app is there.
+While the connection is on, the monitor looks whether another SatScan app is installed (HESC or Batterijplan Pro).
 
 ### Turning it on and off
 
@@ -146,15 +145,15 @@ While the connection is on, the monitor also reads one thing from another app: w
 
 The choice is for all batteries. When the monitor finds another SatScan app while the connection is off, it asks once under **Settings → Repairs**: *Shall I connect to the EMS?* The box is ticked; untick it and submit to answer no. The question then does not come back. When you turn the connection off, the extra sensors disappear again.
 
-### The colours of the status line
+### The status dot
 
-The tile has a line **EMS coupling**. The **(i)** next to it shows the state per battery.
+The switch **Connect to EMS** in the button row has a coloured dot. Hold the mouse over the switch or the dot to read what the colour means, what is shared, which apps are found and, when it is orange or red, which value has the problem. On a phone or tablet, tap the dot: that shows the same explanation and does not press the switch.
 
-| Colour | On the card | Meaning |
-|---|---|---|
-| Grey | off | The connection is off. Nothing is shared and nothing is read from other apps. |
-| Green | all fine | All shared values are fine and the coordinating app is found. |
-| Orange | connected, not everything works | The connection is on, but a shared value is blocked or missing, or the coordinating app is not found or not up to date. |
-| Red | connected, nothing shared | The connection is on, but because of errors nothing is shared, or there is no battery to share. |
+| Colour | Meaning |
+|---|---|
+| Grey | The connection is off. Nothing is shared. |
+| Green | The connection is on, all shared values are fine and at least one other SatScan app is found (HESC or Batterijplan Pro). |
+| Orange | The connection is on, but a shared value is blocked, missing or gives an error, or no other SatScan app is found. |
+| Red | The connection is on, but because of errors nothing is shared, or there is no battery to share. |
 
-Without the coordinating app the line stays orange, even when sharing itself works. That says nothing about your battery.
+A newly installed app is seen within ten minutes. Right after a restart the dot can be orange for about a minute and a half.

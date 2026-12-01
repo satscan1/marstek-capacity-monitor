@@ -81,7 +81,6 @@ strategy:
 - **Marstek capacity (battery)**: eine Batterie, mit Diagramm. Ohne weitere Einstellungen zeigt sie deine erste Batterie.
 - **Marstek capacity (overview)**: alle Batterien pro Monat.
 - **Marstek capacity (button row)** (ab 2.0.0): siehe [Die Knopfreihe](06-dashboard-gallery.de.md#die-knopfreihe-ab-200).
-- **Marstek capacity (connect to EMS)** (ab 2.0.0): die Kachel der [EMS-Anbindung](#ems-anbindung).
 
 Die Karten erkennen deine Batterien, ihre Namen und die Sprache von Home Assistant selbst. Möchtest du etwas ändern, geht das im Code-Editor der Karte:
 
@@ -137,7 +136,7 @@ Ist die Anbindung an, teilt der Monitor für jede Batterie:
 
 Dafür kommen pro Batterie zwei Sensoren hinzu, jeder mit einem Zustandssensor: `sensor.marstek_mt1_ems_capaciteit` und `sensor.marstek_mt1_ems_cycli` (Zustand: derselbe Name mit `_health`). Sie werden aktualisiert, wenn sich etwas ändert, und mindestens jede Stunde. Die Demobatterie wird nie geteilt. Nichts verlässt dein Home Assistant.
 
-Ist die Anbindung an, liest der Monitor außerdem eine Angabe einer anderen App: ob die koordinierende App vorhanden ist.
+Ist die Anbindung an, prüft der Monitor, ob eine andere SatScan-App installiert ist (HESC oder Batterijplan Pro).
 
 ### Ein- und ausschalten
 
@@ -146,15 +145,15 @@ Ist die Anbindung an, liest der Monitor außerdem eine Angabe einer anderen App:
 
 Die Wahl gilt für alle Batterien. Findet der Monitor eine andere SatScan-App, während die Anbindung aus ist, fragt er einmal unter **Einstellungen → Reparaturen**: *Soll ich mich mit dem EMS verbinden?* Das Kästchen ist angehakt; nimm den Haken weg und sende ab, um mit Nein zu antworten. Die Frage kommt dann nicht wieder. Schaltest du die Anbindung aus, verschwinden die zusätzlichen Sensoren wieder.
 
-### Die Farben der Statuszeile
+### Der Statuspunkt
 
-In der Kachel steht die Zeile **EMS-Verbindung**. Das **(i)** daneben zeigt den Stand pro Batterie.
+Der Schalter **Mit EMS verbinden** in der Knopfreihe hat einen farbigen Punkt. Halte die Maus über den Schalter oder den Punkt, dann liest du, was die Farbe bedeutet, was geteilt wird, welche Apps gefunden wurden und bei Orange oder Rot, welcher Wert das Problem macht. Auf dem Telefon oder Tablet tippe auf den Punkt: Du siehst dieselbe Erklärung, und der Schalter wird nicht betätigt.
 
-| Farbe | Auf der Karte | Bedeutung |
-|---|---|---|
-| Grau | aus | Die Anbindung ist aus. Es wird nichts geteilt und nichts von anderen Apps gelesen. |
-| Grün | alles in Ordnung | Alle geteilten Werte sind in Ordnung und die koordinierende App wurde gefunden. |
-| Orange | verbunden, nicht alles funktioniert | Die Anbindung ist an, aber ein geteilter Wert ist blockiert oder fehlt, oder die koordinierende App wurde nicht gefunden oder ist nicht aktuell. |
-| Rot | verbunden, nichts geteilt | Die Anbindung ist an, aber wegen Fehlern wird nichts geteilt, oder es gibt keine Batterie zum Teilen. |
+| Farbe | Bedeutung |
+|---|---|
+| Grau | Die Anbindung ist aus. Es wird nichts geteilt. |
+| Grün | Die Anbindung ist an, alle geteilten Werte sind in Ordnung und mindestens eine andere SatScan-App wurde gefunden (HESC oder Batterijplan Pro). |
+| Orange | Die Anbindung ist an, aber ein geteilter Wert ist blockiert, fehlt oder meldet einen Fehler, oder es wurde keine andere SatScan-App gefunden. |
+| Rot | Die Anbindung ist an, aber wegen Fehlern wird nichts geteilt, oder es gibt keine Batterie zum Teilen. |
 
-Ohne die koordinierende App bleibt die Zeile orange, auch wenn das Teilen selbst funktioniert. Das sagt nichts über deine Batterie.
+Eine neu installierte App wird innerhalb von zehn Minuten erkannt. Direkt nach einem Neustart kann der Punkt etwa anderthalb Minuten orange sein.
