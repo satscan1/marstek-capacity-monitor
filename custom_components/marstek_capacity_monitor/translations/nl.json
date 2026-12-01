@@ -114,7 +114,8 @@
         "menu_options": {
           "settings": "Instellingen",
           "sensors": "Sensoren wisselen (SOC en vermogen)",
-          "restore": "Back-up terugzetten"
+          "restore": "Back-up terugzetten",
+          "ems": "EMS-koppeling"
         }
       },
       "settings": {
@@ -191,6 +192,13 @@
         "data_description": {
           "restart": "Zet dit aan als de oude metingen met een verkeerde sensor zijn gemaakt, bijvoorbeeld na de melding \"Vermogensensor nakijken\". Kan niet ongedaan worden gemaakt."
         }
+      },
+      "ems": {
+        "title": "Aansluiten op het EMS",
+        "description": "Zal ik aansluiten op het EMS? Zo ja, dan deelt deze monitor de capaciteit en de cycli van elke batterij met de andere apps; verder verandert er niets. Uit = geen extra sensoren en de monitor werkt zoals eerst. De keuze geldt voor alle batterijen.\n\n{found}",
+        "data": {
+          "ems_aan": "Aansluiten op EMS"
+        }
       }
     },
     "error": {
@@ -202,7 +210,8 @@
       "looks_like_ac": "Deze sensor lijkt de AC-/netkant te meten, niet de batterijkant (DC). AC-waarden bevatten omzetverlies en geven een verkeerde capaciteit. Kies de sensor voor het batterijvermogen, of verstuur nogmaals om deze toch te gebruiken."
     },
     "abort": {
-      "restored": "Back-up teruggezet: {records} rondes, waarvan {full} volledige ontladingen. De kaart toont ze binnen een minuut."
+      "restored": "Back-up teruggezet: {records} rondes, waarvan {full} volledige ontladingen. De kaart toont ze binnen een minuut.",
+      "not_ready": "De monitor is nog niet klaar. Probeer het zo opnieuw."
     }
   },
   "entity": {
@@ -285,6 +294,23 @@
       },
       "b2500_battery_power": {
         "name": "B2500 accuvermogen"
+      },
+      "ems_capacity": {
+        "name": "EMS capaciteit"
+      },
+      "ems_capacity_health": {
+        "name": "EMS capaciteit gezondheid"
+      },
+      "ems_cycles": {
+        "name": "EMS cycli"
+      },
+      "ems_cycles_health": {
+        "name": "EMS cycli gezondheid"
+      }
+    },
+    "switch": {
+      "ems_aansluiten": {
+        "name": "Aansluiten op EMS"
       }
     }
   },
@@ -446,6 +472,24 @@
     "b2500_no_data": {
       "title": "{name}: geen accuspanning of -stroom van de B2500",
       "description": "Al {minutes} minuten krijgt de monitor geen waarde van: {sensors}. Zonder die waarden kan hij het accuvermogen niet uitrekenen, dus wordt er niets gemeten.\n\nWat te doen:\n1. Controleer in hm2mqtt of **Enable Extra Battery Data** aan staat (optie van de add-on, Docker: `POLL_EXTRA_BATTERY_DATA=true`), en herstart hm2mqtt na het aanzetten.\n2. Controleer onder Instellingen → Entiteiten of *Host Battery Voltage* en *Host Battery Current* van de B2500 ingeschakeld zijn en een getal tonen.\n3. Nog steeds niets? Kijk in het logboek van hm2mqtt en naar de firmware van de B2500, en meld het in een issue op GitHub.\n\nDeze melding verdwijnt vanzelf zodra beide waarden weer binnenkomen."
+    },
+    "ems_aansluiten": {
+      "title": "Zal ik aansluiten op het EMS?",
+      "description": "Een andere SatScan-app deelt gegevens in Home Assistant. Zal deze monitor aansluiten op het EMS en de capaciteit en de cycli van elke batterij ook delen?\n\n{found}\n\nUit = er verandert niets. Je kunt het antwoord later wijzigen onder Configureren → EMS-koppeling.",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Zal ik aansluiten op het EMS?",
+            "description": "{found}",
+            "data": {
+              "ems_aan": "Ja, aansluiten op het EMS (niet aangevinkt = nee, en niet meer vragen)"
+            }
+          }
+        },
+        "abort": {
+          "not_ready": "De monitor is nog niet klaar. Probeer het zo opnieuw."
+        }
+      }
     }
   }
 }

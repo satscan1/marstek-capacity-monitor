@@ -114,7 +114,8 @@
         "menu_options": {
           "settings": "Settings",
           "sensors": "Change sensors (SOC and power)",
-          "restore": "Restore back-up"
+          "restore": "Restore back-up",
+          "ems": "EMS connection"
         }
       },
       "settings": {
@@ -191,6 +192,13 @@
         "data_description": {
           "restart": "Turn this on when the old measurements were made with a wrong sensor, for example after the message \"Check the power sensor\". Cannot be undone."
         }
+      },
+      "ems": {
+        "title": "Connect to the EMS",
+        "description": "Shall I connect to the EMS? If so, this monitor shares the capacity and the cycles of every battery with the other apps, and nothing else changes. Off = no extra sensors and the monitor works as before. The choice is for all batteries.\n\n{found}",
+        "data": {
+          "ems_aan": "Connect to EMS"
+        }
       }
     },
     "error": {
@@ -202,7 +210,8 @@
       "looks_like_ac": "This sensor looks like the AC / grid side, not the battery (DC) side. AC values include conversion losses and give a wrong capacity. Choose the battery power sensor, or submit again to use this one anyway."
     },
     "abort": {
-      "restored": "Back-up restored: {records} swings, of which {full} full discharges. The card shows them within a minute."
+      "restored": "Back-up restored: {records} swings, of which {full} full discharges. The card shows them within a minute.",
+      "not_ready": "The monitor is not ready yet. Try again in a moment."
     }
   },
   "entity": {
@@ -285,6 +294,23 @@
       },
       "b2500_battery_power": {
         "name": "B2500 battery power"
+      },
+      "ems_capacity": {
+        "name": "EMS capacity"
+      },
+      "ems_capacity_health": {
+        "name": "EMS capacity health"
+      },
+      "ems_cycles": {
+        "name": "EMS cycles"
+      },
+      "ems_cycles_health": {
+        "name": "EMS cycles health"
+      }
+    },
+    "switch": {
+      "ems_aansluiten": {
+        "name": "Connect to EMS"
       }
     }
   },
@@ -446,6 +472,24 @@
     "b2500_no_data": {
       "title": "{name}: no battery voltage or current from the B2500",
       "description": "For {minutes} minutes the monitor has had no value from: {sensors}. Without these it cannot calculate the battery power, so nothing is measured.\n\nWhat to do:\n1. In hm2mqtt, check that **Enable Extra Battery Data** is on (add-on option, Docker: `POLL_EXTRA_BATTERY_DATA=true`), and restart hm2mqtt after turning it on.\n2. Check under Settings → Entities that *Host Battery Voltage* and *Host Battery Current* of the B2500 are enabled and show a number.\n3. Still nothing? Check the hm2mqtt log and the firmware of the B2500, and report it in an issue on GitHub.\n\nThis message disappears by itself as soon as both values come in again."
+    },
+    "ems_aansluiten": {
+      "title": "Shall I connect to the EMS?",
+      "description": "Another SatScan app shares data in Home Assistant. Shall this monitor connect to the EMS and share the capacity and the cycles of every battery too?\n\n{found}\n\nOff = nothing changes. You can change the answer later under Configure → EMS connection.",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Shall I connect to the EMS?",
+            "description": "{found}",
+            "data": {
+              "ems_aan": "Yes, connect to the EMS (unticked = no, and do not ask again)"
+            }
+          }
+        },
+        "abort": {
+          "not_ready": "The monitor is not ready yet. Try again in a moment."
+        }
+      }
     }
   }
 }

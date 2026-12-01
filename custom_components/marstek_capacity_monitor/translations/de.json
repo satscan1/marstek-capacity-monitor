@@ -114,7 +114,8 @@
         "menu_options": {
           "settings": "Einstellungen",
           "sensors": "Sensoren wechseln (SOC und Leistung)",
-          "restore": "Backup wiederherstellen"
+          "restore": "Backup wiederherstellen",
+          "ems": "EMS-Anbindung"
         }
       },
       "settings": {
@@ -191,6 +192,13 @@
         "data_description": {
           "restart": "Einschalten, wenn die alten Messungen mit einem falschen Sensor entstanden sind, zum Beispiel nach der Meldung „Leistungssensor prüfen“. Kann nicht rückgängig gemacht werden."
         }
+      },
+      "ems": {
+        "title": "Mit dem EMS verbinden",
+        "description": "Soll ich mich mit dem EMS verbinden? Wenn ja, teilt dieser Monitor die Kapazität und die Zyklen jeder Batterie mit den anderen Apps; sonst ändert sich nichts. Aus = keine zusätzlichen Sensoren und der Monitor arbeitet wie vorher. Die Wahl gilt für alle Batterien.\n\n{found}",
+        "data": {
+          "ems_aan": "Mit EMS verbinden"
+        }
       }
     },
     "error": {
@@ -202,7 +210,8 @@
       "looks_like_ac": "Dieser Sensor scheint die AC- bzw. Netzseite zu messen, nicht die Batterieseite (DC). AC-Werte enthalten Wandlungsverluste und ergeben eine falsche Kapazität. Wähle den Sensor für die Batterieleistung oder klicke erneut auf „Absenden“, um ihn trotzdem zu verwenden."
     },
     "abort": {
-      "restored": "Backup wiederhergestellt: {records} Zyklen, davon {full} vollständige Entladungen. Die Karte zeigt sie innerhalb einer Minute."
+      "restored": "Backup wiederhergestellt: {records} Zyklen, davon {full} vollständige Entladungen. Die Karte zeigt sie innerhalb einer Minute.",
+      "not_ready": "Der Monitor ist noch nicht bereit. Versuche es gleich noch einmal."
     }
   },
   "entity": {
@@ -285,6 +294,23 @@
       },
       "b2500_battery_power": {
         "name": "B2500 Akkuleistung"
+      },
+      "ems_capacity": {
+        "name": "EMS Kapazität"
+      },
+      "ems_capacity_health": {
+        "name": "EMS Kapazität Zustand"
+      },
+      "ems_cycles": {
+        "name": "EMS Zyklen"
+      },
+      "ems_cycles_health": {
+        "name": "EMS Zyklen Zustand"
+      }
+    },
+    "switch": {
+      "ems_aansluiten": {
+        "name": "Mit EMS verbinden"
       }
     }
   },
@@ -446,6 +472,24 @@
     "b2500_no_data": {
       "title": "{name}: keine Akkuspannung oder kein Akkustrom vom B2500",
       "description": "Seit {minutes} Minuten bekommt der Monitor keinen Wert von: {sensors}. Ohne diese Werte kann er die Akkuleistung nicht berechnen, es wird also nichts gemessen.\n\nWas tun:\n1. In hm2mqtt prüfen, ob **Enable Extra Battery Data** eingeschaltet ist (Add-on-Option, Docker: `POLL_EXTRA_BATTERY_DATA=true`), und hm2mqtt nach dem Einschalten neu starten.\n2. Unter Einstellungen → Entitäten prüfen, ob *Host Battery Voltage* und *Host Battery Current* des B2500 aktiviert sind und eine Zahl zeigen.\n3. Immer noch nichts? Das Protokoll von hm2mqtt und die Firmware des B2500 prüfen und es in einem Issue auf GitHub melden.\n\nDiese Meldung verschwindet von selbst, sobald beide Werte wieder ankommen."
+    },
+    "ems_aansluiten": {
+      "title": "Soll ich mich mit dem EMS verbinden?",
+      "description": "Eine andere SatScan-App teilt Daten in Home Assistant. Soll sich dieser Monitor mit dem EMS verbinden und die Kapazität und die Zyklen jeder Batterie ebenfalls teilen?\n\n{found}\n\nAus = es ändert sich nichts. Du kannst die Antwort später unter Konfigurieren → EMS-Anbindung ändern.",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Soll ich mich mit dem EMS verbinden?",
+            "description": "{found}",
+            "data": {
+              "ems_aan": "Ja, mit dem EMS verbinden (nicht angehakt = nein, und nicht mehr fragen)"
+            }
+          }
+        },
+        "abort": {
+          "not_ready": "Der Monitor ist noch nicht bereit. Versuche es gleich noch einmal."
+        }
+      }
     }
   }
 }
