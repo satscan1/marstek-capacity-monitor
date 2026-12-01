@@ -475,12 +475,11 @@
     },
     "ems_aansluiten": {
       "title": "Zal ik aansluiten op het EMS?",
-      "description": "Een andere SatScan-app deelt gegevens in Home Assistant. Zal deze monitor aansluiten op het EMS en de capaciteit en de cycli van elke batterij ook delen?\n\n{found}\n\nUit = er verandert niets. Je kunt het antwoord later wijzigen onder Configureren → EMS-koppeling.",
       "fix_flow": {
         "step": {
           "confirm": {
             "title": "Zal ik aansluiten op het EMS?",
-            "description": "{found}",
+            "description": "Een andere SatScan-app deelt gegevens in Home Assistant. Zal deze monitor aansluiten op het EMS en de capaciteit en de cycli van elke batterij ook delen?\n\nUit = er verandert niets. Je kunt het antwoord later wijzigen onder Configureren → EMS-koppeling.\n\n{found}",
             "data": {
               "ems_aan": "Ja, aansluiten op het EMS (niet aangevinkt = nee, en niet meer vragen)"
             }
