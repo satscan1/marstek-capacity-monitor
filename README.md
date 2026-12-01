@@ -4,7 +4,7 @@
 
 *[Nederlands](README.nl.md) · [Deutsch](README.de.md)*
 
-Track in Home Assistant whether your Marstek home battery keeps its capacity, measured on the **DC side** (the battery itself, not the wall socket). Up to **6 batteries**.
+Track in Home Assistant whether your Marstek home battery keeps its capacity, measured on the **DC side** (the battery itself, not the wall socket). Up to **9 batteries**.
 
 > **Is my battery holding its capacity, compared to what the manufacturer specifies?**
 
@@ -24,6 +24,8 @@ Track in Home Assistant whether your Marstek home battery keeps its capacity, me
 - **Settings on the card** (new in 1.0.0): the gear opens an own settings window with the tabs Standard and Experiment, an ⓘ with the explanation for every setting, sensors to choose with their value of now, and making or restoring a back-up.
 - **Share your data, anonymously:** Report → Anonymous to share, then [Issues → Share data (anonymous)](https://github.com/satscan1/marstek-capacity-monitor/issues/new?template=share-data.yml). That way batteries can be compared.
 - **Light and local:** everything inside Home Assistant, no InfluxDB or cloud.
+- **Button row** (new in 2.0): report, settings and **Add battery**, with a blue dot when a battery is found that is not measured yet.
+- **EMS connection** (new in 2.0, optional, **off by default**): shares the measured capacity and the cycles of every battery with other SatScan apps. No other SatScan apps? Leave it off. [How it works](docs/01-installation.md#ems-connection).
 
 ## Install in 3 steps
 
@@ -31,7 +33,7 @@ Track in Home Assistant whether your Marstek home battery keeps its capacity, me
 2. **Settings → Devices & services → Add integration → Marstek Capacity Monitor**.
 3. Pick the battery that was found, choose its model and fill in the installation date. Done.
 
-Then restart Home Assistant and go to **Settings → Dashboards → Add dashboard → Marstek battery capacity** (Home Assistant 2026.5+; older versions: see the guide). The dashboard arranges your batteries (1 to 6) by itself. The cards are part of the integration; button-card is no longer needed. Full instructions: [docs/01-installation.md](docs/01-installation.md).
+Then restart Home Assistant and go to **Settings → Dashboards → Add dashboard → Marstek battery capacity** (Home Assistant 2026.5+; older versions: see the guide). The dashboard arranges your batteries (1 to 9) by itself. The cards are part of the integration; button-card is no longer needed. Full instructions: [docs/01-installation.md](docs/01-installation.md).
 
 ## Documentation
 

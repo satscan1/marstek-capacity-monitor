@@ -4,7 +4,7 @@
 
 *[English](README.md) · [Deutsch](README.de.md)* 
 
-Volg in Home Assistant of je Marstek-thuisbatterij zijn capaciteit houdt, gemeten aan de **DC-kant** (de batterij zelf, niet het stopcontact). Tot **6 batterijen**.
+Volg in Home Assistant of je Marstek-thuisbatterij zijn capaciteit houdt, gemeten aan de **DC-kant** (de batterij zelf, niet het stopcontact). Tot **9 batterijen**.
 
 > **Houdt mijn batterij zijn capaciteit vast, vergeleken met wat de fabrikant specificeert?**
 
@@ -22,6 +22,8 @@ Volg in Home Assistant of je Marstek-thuisbatterij zijn capaciteit houdt, gemete
 - **SOC-drift en celkalibratie** (nieuw in 0.5): de monitor ziet wanneer de SOC-meter gaat afwijken of de cellen uit balans raken, en geeft alleen bij een patroon een seintje met wat je kunt doen. Eén klik en het is weg.
 - **Celtemperatuur als context (experimenteel)** en knopjes **Grafiek · SOC · Cellen** op de batterijkaart.
 - **Licht en lokaal:** alles in Home Assistant, geen InfluxDB of cloud.
+- **Knoppenrij** (nieuw in 2.0): rapport, instellingen en **Batterij toevoegen**, met een blauwe stip als er een batterij gevonden is die nog niet gemeten wordt.
+- **EMS-koppeling** (nieuw in 2.0, optioneel, **standaard uit**): deelt de gemeten capaciteit en de cycli van elke batterij met andere SatScan-apps. Geen andere SatScan-apps? Laat hem uit. [Zo werkt het](docs/01-installation.nl.md#ems-koppeling).
 
 ## Installeren in 3 stappen
 
@@ -29,7 +31,7 @@ Volg in Home Assistant of je Marstek-thuisbatterij zijn capaciteit houdt, gemete
 2. **Instellingen → Apparaten en diensten → Voeg integratie toe → Marstek Capacity Monitor**.
 3. Kies de gevonden batterij, kies het model en vul de installatiedatum in. Klaar.
 
-Herstart daarna Home Assistant en ga naar **Instellingen → Dashboards → Voeg dashboard toe → Marstek battery capacity** (Home Assistant 2026.5 en nieuwer; oudere versies: zie de handleiding). Het dashboard zet je batterijen (1 tot 6) vanzelf goed neer. De kaarten zitten in de integratie zelf; button-card is niet meer nodig. Volledige uitleg: [docs/01-installation.nl.md](docs/01-installation.nl.md).
+Herstart daarna Home Assistant en ga naar **Instellingen → Dashboards → Voeg dashboard toe → Marstek battery capacity** (Home Assistant 2026.5 en nieuwer; oudere versies: zie de handleiding). Het dashboard zet je batterijen (1 tot 9) vanzelf goed neer. De kaarten zitten in de integratie zelf; button-card is niet meer nodig. Volledige uitleg: [docs/01-installation.nl.md](docs/01-installation.nl.md).
 
 ## Documentatie
 

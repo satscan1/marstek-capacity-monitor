@@ -4,7 +4,7 @@
 
 *[English](README.md) · [Nederlands](README.nl.md)* 
 
-Behalte in Home Assistant im Blick, ob dein Marstek-Heimspeicher seine Kapazität hält, gemessen auf der **DC-Seite** (an der Batterie selbst, nicht an der Steckdose). Bis zu **6 Batterien**.
+Behalte in Home Assistant im Blick, ob dein Marstek-Heimspeicher seine Kapazität hält, gemessen auf der **DC-Seite** (an der Batterie selbst, nicht an der Steckdose). Bis zu **9 Batterien**.
 
 > **Hält meine Batterie ihre Kapazität, verglichen mit der Herstellerangabe?**
 
@@ -23,6 +23,8 @@ Behalte in Home Assistant im Blick, ob dein Marstek-Heimspeicher seine Kapazitä
 - **SOC-Drift und Zellkalibrierung** (neu in 0.5): Der Monitor erkennt, wenn die SOC-Anzeige abweicht oder die Zellen aus dem Gleichgewicht geraten, und gibt nur bei einem Muster einen Hinweis mit dem, was zu tun ist. Ein Klick blendet ihn aus.
 - Schaltflächen **Diagramm · SOC · Zellen** auf der Batteriekarte.
 - **Schlank und lokal:** alles in Home Assistant, ohne InfluxDB und ohne Cloud.
+- **Knopfreihe** (neu in 2.0): Bericht, Einstellungen und **Batterie hinzufügen**, mit einem blauen Punkt, wenn eine Batterie gefunden wurde, die noch nicht gemessen wird.
+- **EMS-Anbindung** (neu in 2.0, optional, **standardmäßig aus**): teilt die gemessene Kapazität und die Zyklen jeder Batterie mit anderen SatScan-Apps. Keine anderen SatScan-Apps? Lass sie aus. [So funktioniert sie](docs/01-installation.de.md#ems-anbindung).
 
 ## Installation in 3 Schritten
 
@@ -30,7 +32,7 @@ Behalte in Home Assistant im Blick, ob dein Marstek-Heimspeicher seine Kapazitä
 2. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Marstek Capacity Monitor**.
 3. Die gefundene Batterie wählen, das Modell auswählen und das Datum der Inbetriebnahme eingeben. Fertig.
 
-Starte Home Assistant danach neu und gehe zu **Einstellungen → Dashboards → Dashboard hinzufügen → Marstek battery capacity** (Home Assistant 2026.5 und neuer; ältere Versionen: siehe Anleitung). Das Dashboard ordnet deine Batterien (1 bis 6) von selbst an. Die Karten gehören zur Integration; button-card ist nicht mehr nötig. Ausführliche Anleitung: [docs/01-installation.de.md](docs/01-installation.de.md).
+Starte Home Assistant danach neu und gehe zu **Einstellungen → Dashboards → Dashboard hinzufügen → Marstek battery capacity** (Home Assistant 2026.5 und neuer; ältere Versionen: siehe Anleitung). Das Dashboard ordnet deine Batterien (1 bis 9) von selbst an. Die Karten gehören zur Integration; button-card ist nicht mehr nötig. Ausführliche Anleitung: [docs/01-installation.de.md](docs/01-installation.de.md).
 
 ## Dokumentation
 

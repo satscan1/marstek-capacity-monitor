@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.0.0 — 2026-11-30
+
+**EMS connection, a button row and Add battery.** The name of the integration is unchanged, and so are your sensors, cards, dashboards and stored measurements. After updating: restart Home Assistant and refresh the page (Ctrl+F5, or reset the frontend cache in the app).
+
+- **EMS connection, off by default.** The switch **Connect to EMS** (also under Configure → EMS connection) is one setting for all batteries. On: the monitor shares the capacity and the cycles of every battery with other apps — the measured capacity when the latest measurement is at most 7 days old, otherwise the usable capacity from the settings (marked as such), updated at least once an hour. It adds two sensors per battery, each with a health sensor; the demo battery is never shared. Off: no extra sensors, nothing read from other apps, everything as before. When another app that shares data is found, the monitor asks once under Repairs. If you use no other apps of this kind, leave it off. See the guide.
+- **Status line.** A tile with the line "EMS coupling": grey (off), green (all fine), orange (on, something does not work or the coordinating app is missing) or red (on, nothing shared). The (i) shows every shared value per battery. Turning the connection off on the dashboard asks for a yes first.
+- **Button row** at the top of the dashboard (card `custom:marstek-capacity-buttons-card`): the switch, Report and Settings with a choice of battery, Experiment (administrators), "New version" when the page runs an older card, and the date and code of the card.
+- **Add battery** in the button row, for administrators: opens the form of Home Assistant. A blue dot shows that a battery is found that is not measured yet; the (i) names its sensors. Copies (template sensors, or a second pair of a measured battery) do not count for the dot.
+- **Last full charge** is now shown before **last full discharge**.
+- **A rejected discharge is shown.** When a full discharge after the last counted one was not counted, the card says so with the reason (Home Assistant restarted, no power value received, or measurement interrupted).
+- **Above new stays green.** A confirmed value above 100 % is no longer marked "not confirmed yet" after one or two deviating measurements; it lapses after three in a row.
+- **Reset measurements** is for administrators only, and a full back-up (`before-reset`) is written first, also when starting over with other sensors. When the back-up cannot be written, nothing is cleared.
+- **Restore** checks the file first and saves only after a successful recalculation; a damaged file is refused and the stored data stays as it was.
+- **Demo mode** for the button row and the tile (`demo: true`), for demo dashboards and screenshots: made-up batteries, nothing is read from or sent to Home Assistant.
+
 ## v1.1.0 — 2026-11-06
 
 **Up to 9 batteries, and the Marstek B2500 (test).** Everything since v1.0.0 in one version; the test versions 1.0.1 to 1.1.0-dev2 below show each step.
