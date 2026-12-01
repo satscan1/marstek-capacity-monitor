@@ -22,7 +22,7 @@ except ImportError:  # pragma: no cover
 
 EIGENAAR = "marstek_capacity_monitor"
 DOMEIN = "batterij"
-APPS = ("hesc_v4", "batterijplan_pro", "satscan_hub")  # the integrations that count as "another SatScan app is installed"
+APPS = ("hesc_v4", "batterijplan_pro")  # the integrations that count as "another SatScan app is installed"
 BAD = ("unknown", "unavailable", "none", "None", "", "nan")
 CADANS = (3600, "elk uur")
 GEMETEN_MAX_S = 7 * 86400  # a measurement older than this is no longer "gemeten"
