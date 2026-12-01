@@ -25,7 +25,7 @@ Track in Home Assistant whether your Marstek home battery keeps its capacity, me
 - **Share your data, anonymously:** Report → Anonymous to share, then [Issues → Share data (anonymous)](https://github.com/satscan1/marstek-capacity-monitor/issues/new?template=share-data.yml). That way batteries can be compared.
 - **Light and local:** everything inside Home Assistant, no InfluxDB or cloud.
 - **Button row** (new in 2.0): report, settings and **Add battery**, with a blue dot when a battery is found that is not measured yet.
-- **EMS connection** (new in 2.0, optional, **off by default**): shares the measured capacity and the cycles of every battery with other SatScan apps. No other SatScan apps? Leave it off. [How it works](docs/01-installation.md#ems-connection).
+- **EMS connection** (new in 2.0, optional, **off by default**): shares the measured capacity and the cycles of every battery with other SatScan apps. No other SatScan apps? Leave it off. The dot next to the switch in the button row gives the status: green when everything is fine and HESC or Batterijplan Pro is found; orange when a value is blocked or missing, when a value gives an error or when no other SatScan app is found; red when nothing is shared due to errors; grey when off. Hold the mouse over it, or tap the dot, for the explanation. [How it works](docs/01-installation.md#ems-connection).
 
 ## Install in 3 steps
 

@@ -24,7 +24,7 @@ Behalte in Home Assistant im Blick, ob dein Marstek-Heimspeicher seine Kapazitä
 - Schaltflächen **Diagramm · SOC · Zellen** auf der Batteriekarte.
 - **Schlank und lokal:** alles in Home Assistant, ohne InfluxDB und ohne Cloud.
 - **Knopfreihe** (neu in 2.0): Bericht, Einstellungen und **Batterie hinzufügen**, mit einem blauen Punkt, wenn eine Batterie gefunden wurde, die noch nicht gemessen wird.
-- **EMS-Anbindung** (neu in 2.0, optional, **standardmäßig aus**): teilt die gemessene Kapazität und die Zyklen jeder Batterie mit anderen SatScan-Apps. Keine anderen SatScan-Apps? Lass sie aus. [So funktioniert sie](docs/01-installation.de.md#ems-anbindung).
+- **EMS-Anbindung** (neu in 2.0, optional, **standardmäßig aus**): teilt die gemessene Kapazität und die Zyklen jeder Batterie mit anderen SatScan-Apps. Keine anderen SatScan-Apps? Lass sie aus. Der Punkt am Schalter in der Knopfreihe zeigt den Status: grün, wenn alles in Ordnung ist und HESC oder Batterijplan Pro gefunden wurde; orange, wenn ein Wert blockiert ist oder fehlt, wenn ein Wert einen Fehler meldet oder wenn keine andere SatScan-App gefunden wurde; rot, wenn wegen Fehlern nichts geteilt wird; grau, wenn er aus ist. Halte die Maus darüber oder tippe auf den Punkt, um die Erklärung zu sehen. [So funktioniert sie](docs/01-installation.de.md#ems-anbindung).
 
 ## Installation in 3 Schritten
 

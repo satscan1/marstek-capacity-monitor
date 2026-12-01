@@ -1,11 +1,20 @@
 # Changelog
 
+## v2.0.1 — 2026-12-01
+
+After updating: restart Home Assistant and refresh the page (Ctrl+F5, or reset the frontend cache in the app).
+
+- **A status dot instead of the EMS tile.** The tile with the line "EMS coupling" and its (i) are gone. The switch **Connect to EMS** in the button row keeps its place; the dot next to it gives the status. Hold the mouse over the switch, or tap the dot on a phone or tablet, to read what the colour means, what is shared, which apps are found and which value has a problem. If you added the card *Marstek capacity (connect to EMS)* to a dashboard of your own, it now shows nothing: delete it there.
+- **The question on the dashboard went with the tile.** The monitor still asks once under Settings → Repairs.
+- **Colours of the dot.** Green: every shared value is fine and at least one other SatScan app is found (HESC or Batterijplan Pro). Orange: a shared value is blocked, missing or gives an error, or no other SatScan app is found. Red: nothing is shared due to errors. Grey: off. EMS Command Pro does not count, and the card no longer reads whether it is there.
+- **Repairs question "Shall I connect to the EMS?".** The explanation moved into the step of the question, which fixes the hassfest check of the translation files.
+
 ## v2.0.0 — 2026-11-30
 
 **EMS connection, a button row and Add battery.** The name of the integration is unchanged, and so are your sensors, cards, dashboards and stored measurements. After updating: restart Home Assistant and refresh the page (Ctrl+F5, or reset the frontend cache in the app).
 
 - **EMS connection, off by default.** The switch **Connect to EMS** (also under Configure → EMS connection) is one setting for all batteries. On: the monitor shares the capacity and the cycles of every battery with other apps — the measured capacity when the latest measurement is at most 7 days old, otherwise the usable capacity from the settings (marked as such), updated at least once an hour. It adds two sensors per battery, each with a health sensor; the demo battery is never shared. Off: no extra sensors, nothing read from other apps, everything as before. When another app that shares data is found, the monitor asks once under Repairs. If you use no other apps of this kind, leave it off. See the guide.
-- **Status line.** A tile with the line "EMS coupling": grey (off), green (all fine), orange (on, something does not work or the coordinating app is missing) or red (on, nothing shared). The (i) shows every shared value per battery. Turning the connection off on the dashboard asks for a yes first.
+- **Status line.** A tile with the line "EMS coupling": grey (off), green (all fine), orange (on, something does not work or EMS Command Pro is missing) or red (on, nothing shared). The (i) shows every shared value per battery. Turning the connection off on the dashboard asks for a yes first.
 - **Button row** at the top of the dashboard (card `custom:marstek-capacity-buttons-card`): the switch, Report and Settings with a choice of battery, Experiment (administrators), "New version" when the page runs an older card, and the date and code of the card.
 - **Add battery** in the button row, for administrators: opens the form of Home Assistant. A blue dot shows that a battery is found that is not measured yet; the (i) names its sensors. Copies (template sensors, or a second pair of a measured battery) do not count for the dot.
 - **Last full charge** is now shown before **last full discharge**.
