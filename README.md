@@ -29,7 +29,7 @@ Track in Home Assistant whether your Marstek home battery keeps its capacity, me
 
 ## Install in 3 steps
 
-1. In HACS, search for **Marstek Capacity Monitor**, download it and restart Home Assistant. (Not found? Three dots → *Custom repositories* → URL of this repo, type *Integration*.)
+1. Home Assistant 2026.11 or newer: **Settings → Marketplace**, search for **Marstek Capacity Monitor**, download it and restart Home Assistant. (Not found? **Add from link** → `satscan1/marstek-capacity-monitor`.) Still on 2026.10: the same search in HACS.
 2. **Settings → Devices & services → Add integration → Marstek Capacity Monitor**.
 3. Pick the battery that was found, choose its model and fill in the installation date. Done.
 

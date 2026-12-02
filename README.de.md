@@ -28,7 +28,7 @@ Behalte in Home Assistant im Blick, ob dein Marstek-Heimspeicher seine Kapazitä
 
 ## Installation in 3 Schritten
 
-1. In HACS nach **Marstek Capacity Monitor** suchen, herunterladen und Home Assistant neu starten. (Nicht gefunden? Drei Punkte → *Benutzerdefinierte Repositories* → URL dieses Repos, Typ *Integration*.)
+1. Ab Home Assistant 2026.11: **Einstellungen → Marketplace**, nach **Marstek Capacity Monitor** suchen, herunterladen und Home Assistant neu starten. (Nicht gefunden? **Add from link** → `satscan1/marstek-capacity-monitor`.) Noch auf 2026.10: dieselbe Suche in HACS.
 2. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Marstek Capacity Monitor**.
 3. Die gefundene Batterie wählen, das Modell auswählen und das Datum der Inbetriebnahme eingeben. Fertig.
 
